@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar HTML #03: Membuat Paragraf di HTML</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.7;
+        }
+
+        .navbar {
+            background-color: #fff;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            padding: 15px 0;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: #198754 !important;
+            font-size: 1.5rem;
+        }
+
+        .nav-link {
+            color: #555;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            color: #198754;
+        }
+
+        .main-container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #212529;
+            line-height: 1.3;
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #212529;
+            margin-top: 35px;
+            margin-bottom: 15px;
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #212529;
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            margin-bottom: 1.2rem;
+        }
+
+        a.text-link {
+            color: #198754;
+            text-decoration: none;
+        }
+
+        a.text-link:hover {
+            text-decoration: underline;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+
+        iframe {
+            max-width: 100%;
+        }
+
+        svg {
+            max-width: 20px;
+            max-height: 20px;
+        }
+
+        /* Prevent huge SVGs */
+
+        .meta-info {
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+        }
+
+        code {
+            background-color: #f1f3f5;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #d63384;
+            font-family: Consolas, monospace;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #212529;
+            padding: 20px;
+            border-radius: 6px;
+            overflow-x: auto;
+            color: #f8f9fa;
+            font-family: Consolas, monospace;
+            margin-bottom: 20px;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        blockquote {
+            border-left: 4px solid #198754;
+            padding-left: 20px;
+            margin-left: 0;
+            color: #555;
+            font-style: italic;
+            background: #f8f9fa;
+            padding: 15px 20px;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .tutorial-list-container {
+            margin-top: 0px;
+            margin-bottom: 30px;
+        }
+
+        .tutorial-list-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tutorial-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+
+        .tutorial-item.active {
+            background-color: #14a38b;
+            color: #fff;
+            font-weight: 500;
+        }
+
+        .tutorial-item.active i {
+            color: #fff;
+        }
+
+        .tutorial-item.inactive {
+            background-color: #f1f5f9;
+            color: #334155;
+        }
+
+        .tutorial-item.inactive:hover {
+            background-color: #e2e8f0;
+        }
+
+        .tutorial-item i {
+            margin-right: 12px;
+            font-size: 1.1rem;
+        }
+
+        .tutorial-item.inactive i {
+            color: #64748b;
+        }
+
+        .empty-ads {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">
+                <i class="bi bi-braces"></i> WebEdu
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto gap-3">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#daftar-isi">Materi</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <div class="row">
+            <div class="col-lg-8 mb-4 order-lg-2">
+                <div class="main-container" style="margin: 0; max-width: 100%;">
+                    <header class="mb-4">
+                        <h1>Belajar HTML #03: Membuat Paragraf di HTML</h1>
+                        <div class="meta-info" style="line-height: 1.8; color: #64748b; margin-bottom: 25px;">
+                            <i class="bi bi-building me-1"></i> Universitas Siber Asia &nbsp;&bull;&nbsp;
+                            <i class="bi bi-book me-1"></i> Pemrograman Web
+                        </div>
+                    </header>
+
+                    <article>
+                        <p>
+                        <figure class="not-prose mb-4"><img class='lazyload cursor-zoom-in max-w-full h-auto'
+                                src="https://placehold.co/800x400/198754/FFFFFF.png?text=Belajar%20HTML%20%2303%5CnMembuat%20Paragraf"
+                                data-src="https://placehold.co/800x400/198754/FFFFFF.png?text=Belajar%20HTML%20%2303%5CnMembuat%20Paragraf"
+                                alt="Tutorial Paragraf di HTML" title x-data={}
+                                @click="$dispatch('lightbox-open', {type: 'img', src: '/img/html/html.png'})"
+                                loading=lazy decoding=async></figure>
+                        </p>
+                        <p>Setelah belajar tentang
+                            <a class="font-medium hover:text-teal-600 active:text-teal-500 dark:hover:text-teal-400 dark:active:text-teal-300"
+                                href=https://www.petanikode.com/html-dasar/ target="_blank">apa itu HTML</a>,
+                            <a class="font-medium hover:text-teal-600 active:text-teal-500 dark:hover:text-teal-400 dark:active:text-teal-300"
+                                href="materi-2.html">Tag, Elemen, dan Atribut</a>. Berikutnya,
+                            kita akan belajar tentang elemen-elemen dasar pada HTML yang sering
+                            digunakan dalam membuat web.
+                        </p>
+                        <p>Mari kita mulai dengan mengenal elemen paragraf.</p>
+                        <div class="empty-ads h-fit mix-h-[90px] max-w-full" id=div-gpt-ad-multibanner1></div>
+                        <h2 id=membuat-paragraf-di-html>Membuat Paragraf di HTML</h2>
+                        <p>Paragraf adalah kumpulan dari beberapa kalimat. Pada web, Paragraf biasanya
+                            digunakan untuk menampilkan teks atau artikel.</p>
+                        <p>Paragraf pada HTML dibuat dengan tag <code>&lt;p></code>. Selain tag ini, ada juga
+                            tag pendukung lain seperti <code>&lt;div></code>, <code>&lt;hr></code>,
+                            <code>&lt;br></code>, dan <code>&lt;pre></code>.</p>
+                        <p>Contoh:</p>
+                        <div
+                            class="not-prose rounded-lg overflow-auto dark:outline dark:outline-1 dark:outline-slate-600">
+                            <div class=codeblock--content>
+                                <div class=highlight>
+                                    <pre tabindex=0
+                                        style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:2;-o-tab-size:2;tab-size:2><code class=language-html data-lang=html><span style=display:flex><span><span style=color:#ff79c6>&lt;!DOCTYPE html&gt;</span>
+</span></span><span style=display:flex><span>&lt;<span style=color:#ff79c6>html</span> <span style=color:#50fa7b>lang</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;en&#34;</span>&gt;
+</span></span><span style=display:flex><span>    &lt;<span style=color:#ff79c6>head</span>&gt;
+</span></span><span style=display:flex><span>        &lt;<span style=color:#ff79c6>title</span>&gt;Tutorial Paragraf di HTML&lt;/<span style=color:#ff79c6>title</span>&gt;
+</span></span><span style=display:flex><span>    &lt;/<span style=color:#ff79c6>head</span>&gt;
+</span></span><span style=display:flex><span>    &lt;<span style=color:#ff79c6>body</span>&gt;
+</span></span><span style=display:flex><span>        &lt;<span style=color:#ff79c6>p</span>&gt;Ini adalah sebuah paragraf yang berisi beberapa kalimat.
+</span></span><span style=display:flex><span>        Saya sedang belajar HTML di Petani Kode. Saat ini Sedang,
+</span></span><span style=display:flex><span>        Belajar tentang paragraf.&lt;/<span style=color:#ff79c6>p</span>&gt;
+</span></span><span style=display:flex><span>        &lt;<span style=color:#ff79c6>p</span>&gt;Paragraf adalah kumpulan dari beberapa kalimat yang saling
+</span></span><span style=display:flex><span>        mendukung. Punya ide pokok sebagai dasar dari paragraf itu sendiri.&lt;/<span style=color:#ff79c6>p</span>&gt;
+</span></span><span style=display:flex><span>    &lt;/<span style=color:#ff79c6>body</span>&gt;
+</span></span><span style=display:flex><span>&lt;/<span style=color:#ff79c6>html</span>&gt;</span></span></code></pre>
+                                </div>
+                            </div>
+                        </div>
+                        <p>Hasilnya:</p>
+                        <p>
+                        <figure class="not-prose mb-4"><img class='lazyload cursor-zoom-in max-w-full h-auto'
+                                src="https://www.petanikode.com/img/html/paragraf/contoh-paragraf.png"
+                                data-src="https://www.petanikode.com/img/html/paragraf/contoh-paragraf.png"
+                                alt="Contoh paragraf di HTML" title x-data={}
+                                @click="$dispatch('lightbox-open', {type: 'img', src: '/img/html/paragraf/contoh-paragraf.png'})"
+                                loading=lazy decoding=async></figure>
+                        </p>
+                        <h2 id=atribut-untuk-paragraf>Atribut untuk Paragraf</h2>
+                        <p>Biasanya paragraf ditambahkan dengan beberapa atribut seperti <code>align</code>,
+                            <code>id</code>,
+                            <code>class</code>, dll.
+                        </p>
+                        <p>Contoh:</p>
+                        <div
+                            class="not-prose rounded-lg overflow-auto dark:outline dark:outline-1 dark:outline-slate-600">
+                            <div class=codeblock--content>
+                                <div class=highlight>
+                                    <pre tabindex=0
+                                        style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:2;-o-tab-size:2;tab-size:2><code class=language-html data-lang=html><span style=display:flex><span><span style=color:#ff79c6>&lt;!DOCTYPE html&gt;</span>
+</span></span><span style=display:flex><span>&lt;<span style=color:#ff79c6>html</span> <span style=color:#50fa7b>lang</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;en&#34;</span>&gt;
+</span></span><span style=display:flex><span>    &lt;<span style=color:#ff79c6>head</span>&gt;
+</span></span><span style=display:flex><span>        &lt;<span style=color:#ff79c6>title</span>&gt;Tutorial Paragraf di HTML #2&lt;/<span style=color:#ff79c6>title</span>&gt;
+</span></span><span style=display:flex><span>    &lt;/<span style=color:#ff79c6>head</span>&gt;
+</span></span><span style=display:flex><span>    &lt;<span style=color:#ff79c6>body</span>&gt;
+</span></span><span style=display:flex><span>        &lt;<span style=color:#ff79c6>p</span> <span style=color:#50fa7b>align</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;center&#34;</span>&gt;Ini adalah sebuah paragraf yang berisi beberapa 
+</span></span><span style=display:flex><span>        kalimat. Saya sedang belajar HTML di Petani Kode. Saat ini Sedang,
+</span></span><span style=display:flex><span>        Belajar tentang paragraf.&lt;/<span style=color:#ff79c6>p</span>&gt;
+</span></span><span style=display:flex><span>        &lt;<span style=color:#ff79c6>p</span> <span style=color:#50fa7b>align</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;right&#34;</span>&gt;Paragraf adalah kumpulan dari beberapa kalimat yang 
+</span></span><span style=display:flex><span>        saling mendukung. Paragraf dibuat dengan menentukan ide pokok terlebih
+</span></span><span style=display:flex><span>        dahulu. Lalu diikuti dengan kalimat-kalimat pendukung.&lt;/<span style=color:#ff79c6>p</span>&gt;
+</span></span><span style=display:flex><span>    &lt;/<span style=color:#ff79c6>body</span>&gt;
+</span></span><span style=display:flex><span>&lt;/<span style=color:#ff79c6>html</span>&gt;</span></span></code></pre>
+                                </div>
+                            </div>
+                        </div>
+                        <p>Hasilnya:</p>
+                        <p>
+                        <figure class="not-prose mb-4"><img class='lazyload cursor-zoom-in max-w-full h-auto'
+                                src="https://www.petanikode.com/img/html/paragraf/align.png"
+                                data-src="https://www.petanikode.com/img/html/paragraf/align.png"
+                                alt="Atribut align untuk paragraf" title x-data={}
+                                @click="$dispatch('lightbox-open', {type: 'img', src: '/img/html/paragraf/align.png'})"
+                                loading=lazy decoding=async></figure>
+                        </p>
+                        <p>Atribut <code>align</code> merupakan atribut yang digunakan untuk perataan teks pada
+                            paragraf. Namun, menurut validator W3C.. penggunaan tag ini sebaiknya diganti
+                            dengan CSS.</p>
+                        <p>Mengapa demikian?</p>
+                        <p>Karena atribut <code>align</code> dapat mengubah tampilan dari web. Ini sebenarnya tigas
+                            dari CSS. Tugas utama dari HTML adalah membuat struktur dasar dari web.</p>
+                        <p>Contoh perataan menggunakan CSS:</p>
+                        <div
+                            class="not-prose rounded-lg overflow-auto dark:outline dark:outline-1 dark:outline-slate-600">
+                            <div class=codeblock--content>
+                                <div class=highlight>
+                                    <pre tabindex=0
+                                        style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:2;-o-tab-size:2;tab-size:2><code class=language-html data-lang=html><span style=display:flex><span><span style=color:#ff79c6>&lt;!DOCTYPE html&gt;</span>
+</span></span><span style=display:flex><span>&lt;<span style=color:#ff79c6>html</span> <span style=color:#50fa7b>lang</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;en&#34;</span>&gt;
+</span></span><span style=display:flex><span>    &lt;<span style=color:#ff79c6>head</span>&gt;
+</span></span><span style=display:flex><span>        &lt;<span style=color:#ff79c6>title</span>&gt;Tutorial Paragraf di HTML #2&lt;/<span style=color:#ff79c6>title</span>&gt;
+</span></span><span style=display:flex><span>    &lt;/<span style=color:#ff79c6>head</span>&gt;
+</span></span><span style=display:flex><span>    &lt;<span style=color:#ff79c6>body</span>&gt;
+</span></span><span style=display:flex><span>        &lt;<span style=color:#ff79c6>p</span> <span style=color:#50fa7b>style</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;text-align: justify&#34;</span>&gt;Ini adalah sebuah paragraf yang berisi 
+</span></span><span style=display:flex><span>        beberapa kalimat. Saya sedang belajar HTML di Petani Kode. Saat ini 
+</span></span><span style=display:flex><span>        Sedang, Belajar tentang paragraf.&lt;/<span style=color:#ff79c6>p</span>&gt;
+</span></span><span style=display:flex><span>        &lt;<span style=color:#ff79c6>p</span> <span style=color:#50fa7b>style</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;text-align: center&#34;</span>&gt;Paragraf adalah kumpulan dari beberapa 
+</span></span><span style=display:flex><span>        kalimat yang saling mendukung. Paragraf dibuat dengan menentukan ide 
+</span></span><span style=display:flex><span>        pokok terlebih dahulu. Lalu diikuti dengan kalimat-kalimat pendukung.&lt;/<span style=color:#ff79c6>p</span>&gt;
+</span></span><span style=display:flex><span>    &lt;/<span style=color:#ff79c6>body</span>&gt;
+</span></span><span style=display:flex><span>&lt;/<span style=color:#ff79c6>html</span>&gt;</span></span></code></pre>
+                                </div>
+                            </div>
+                        </div>
+                        <p>Hasilnya:</p>
+                        <p>
+                        <figure class="not-prose mb-4"><img class='lazyload cursor-zoom-in max-w-full h-auto'
+                                src="https://www.petanikode.com/img/html/paragraf/align-css.png"
+                                data-src="https://www.petanikode.com/img/html/paragraf/align-css.png"
+                                alt="Perataan teks paragraf dengan CSS" title x-data={}
+                                @click="$dispatch('lightbox-open', {type: 'img', src: '/img/html/paragraf/align-css.png'})"
+                                loading=lazy decoding=async></figure>
+                        </p>
+                        <h2 id=tag-br-untuk-membuat-paragraf>Tag <code>&lt;br></code> untuk Membuat Paragraf</h2>
+                        <p>Tag <code>&lt;br></code> sebenarnya bukanlah tag untuk membuat paragraf.
+                            Tapi tag ini, biasanya digunakan untuk membantu tag <code>&lt;p></code>.</p>
+                        <p>Fungsi utama tag <code>&lt;br></code> adalah untuk membuat baris baru.</p>
+                        <p>Contoh:</p>
+                        <p>Misalkan kita ingin menampilkan pantun, bisa saja kita buat seperti ini
+                            di dengan tag <code>&lt;p></code>.</p>
+                        <div
+                            class="not-prose rounded-lg overflow-auto dark:outline dark:outline-1 dark:outline-slate-600">
+                            <div class=codeblock--content>
+                                <div class=highlight>
+                                    <pre tabindex=0
+                                        style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:2;-o-tab-size:2;tab-size:2><code class=language-html data-lang=html><span style=display:flex><span><span style=color:#ff79c6>&lt;!DOCTYPE html&gt;</span>
+</span></span><span style=display:flex><span>&lt;<span style=color:#ff79c6>html</span> <span style=color:#50fa7b>lang</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;en&#34;</span>&gt;
+</span></span><span style=display:flex><span>    &lt;<span style=color:#ff79c6>head</span>&gt;
+</span></span><span style=display:flex><span>        &lt;<span style=color:#ff79c6>title</span>&gt;Tutorial Paragraf di HTML #3&lt;/<span style=color:#ff79c6>title</span>&gt;
+</span></span><span style=display:flex><span>    &lt;/<span style=color:#ff79c6>head</span>&gt;
+</span></span><span style=display:flex><span>    &lt;<span style=color:#ff79c6>body</span>&gt;
+</span></span><span style=display:flex><span>        &lt;<span style=color:#ff79c6>p</span>&gt;Rambut berantakan tak pernah di sisir
+</span></span><span style=display:flex><span>           Orang melihat tertawa kesenangan
+</span></span><span style=display:flex><span>           Pengangguran berserakan seperti pasir
+</span></span><span style=display:flex><span>           Kurang usaha dan keterampilan&lt;/<span style=color:#ff79c6>p</span>&gt;
+</span></span><span style=display:flex><span>    &lt;/<span style=color:#ff79c6>body</span>&gt;
+</span></span><span style=display:flex><span>&lt;/<span style=color:#ff79c6>html</span>&gt;</span></span></code></pre>
+                                </div>
+                            </div>
+                        </div>
+                        <p>Hasilnya:</p>
+                        <p>
+                        <figure class="not-prose mb-4"><img class='lazyload cursor-zoom-in max-w-full h-auto'
+                                src="https://www.petanikode.com/img/html/paragraf/pantun.png"
+                                data-src="https://www.petanikode.com/img/html/paragraf/pantun.png"
+                                alt="Menampilkan pantun di HTML" title x-data={}
+                                @click="$dispatch('lightbox-open', {type: 'img', src: '/img/html/paragraf/pantun.png'})"
+                                loading=lazy decoding=async></figure>
+                        </p>
+                        <p>Meskipun pada kode HTML kita sudah menulis tiap bait pantun dalam baris
+                            yang baru. Tapi ia akan tetap ditampilkan seperti baris.</p>
+                        <p>Di sinilah saatnya kita harus menggunakan tag <code>&lt;br></code>.
+                            Maka, kode di atas.. bisa kita perbaiki menjadi seperti ini:</p>
+                        <div
+                            class="not-prose rounded-lg overflow-auto dark:outline dark:outline-1 dark:outline-slate-600">
+                            <div class=codeblock--content>
+                                <div class=highlight>
+                                    <pre tabindex=0
+                                        style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:2;-o-tab-size:2;tab-size:2><code class=language-html data-lang=html><span style=display:flex><span><span style=color:#ff79c6>&lt;!DOCTYPE html&gt;</span>
+</span></span><span style=display:flex><span>&lt;<span style=color:#ff79c6>html</span> <span style=color:#50fa7b>lang</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;en&#34;</span>&gt;
+</span></span><span style=display:flex><span>    &lt;<span style=color:#ff79c6>head</span>&gt;
+</span></span><span style=display:flex><span>        &lt;<span style=color:#ff79c6>title</span>&gt;Tutorial Paragraf di HTML #3&lt;/<span style=color:#ff79c6>title</span>&gt;
+</span></span><span style=display:flex><span>    &lt;/<span style=color:#ff79c6>head</span>&gt;
+</span></span><span style=display:flex><span>    &lt;<span style=color:#ff79c6>body</span>&gt;
+</span></span><span style=display:flex><span>        &lt;<span style=color:#ff79c6>p</span>&gt;Rambut berantakan tak pernah di sisir &lt;<span style=color:#ff79c6>br</span> /&gt;
+</span></span><span style=display:flex><span>           Orang melihat tertawa kesenangan &lt;<span style=color:#ff79c6>br</span> /&gt;
+</span></span><span style=display:flex><span>           Pengangguran berserakan seperti pasir &lt;<span style=color:#ff79c6>br</span> /&gt;
+</span></span><span style=display:flex><span>           Kurang usaha dan keterampilan&lt;/<span style=color:#ff79c6>p</span>&gt;
+</span></span><span style=display:flex><span>    &lt;/<span style=color:#ff79c6>body</span>&gt;
+</span></span><span style=display:flex><span>&lt;/<span style=color:#ff79c6>html</span>&gt;</span></span></code></pre>
+                                </div>
+                            </div>
+                        </div>
+                        <p>Hasilnya:</p>
+                        <p>
+                        <figure class="not-prose mb-4"><img class='lazyload cursor-zoom-in max-w-full h-auto'
+                                src="https://www.petanikode.com/img/html/paragraf/tag-br.png"
+                                data-src="https://www.petanikode.com/img/html/paragraf/tag-br.png"
+                                alt="Menampilkan pantun di HTML dengan tag br" title x-data={}
+                                @click="$dispatch('lightbox-open', {type: 'img', src: '/img/html/paragraf/tag-br.png'})"
+                                loading=lazy decoding=async></figure>
+                        </p>
+                        <p>Oh iya, tag <code>&lt;br></code> adalah tag yang tidak memiliki pasangan penutup.
+                            Cara menutupnya, tambahkan saja garis miring seperti ini <code>&lt;br /></code>.</p>
+                        <p>Tag <code>&lt;br></code> boleh ditutup, boleh juga tidak. Namun, sebaiknya ditutup
+                            agar valid menurut validator W3C.</p>
+                        <style>
+                            #adop_flyingcarpet {
+                                height: 70vh !important
+                            }
+
+                            #adop_flyingcarpet div {
+                                display: flex;
+                                justify-content: center;
+                                background-color: teal
+                            }
+
+                            #adop_flyingcarpet div div {
+                                left: auto !important;
+                                top: 50% !important;
+                                transform: translateY(-50%);
+                                margin-left: 0 !important;
+                                box-shadow: 0 8px 16px #003040
+                            }
+                        </style>
+                        <div id=adop_flyingcarpet class="empty:h-96 rounded-xl empty-ads my-8"></div>
+                        <h2 id=tag-hr-untuk-membuat-garis>Tag <code>&lt;hr></code> untuk Membuat Garis</h2>
+                        <p>Sama seperti tag <code>&lt;br></code>, tag <code>&lt;hr></code> juga bukanlah tag untuk
+                            membuat paragraf.</p>
+                        <p>Tag <code>&lt;hr></code> merupakan tag yang digunakan untuk membuat garis lurus secara
+                            horizontal <em>(horizontal rule)</em>. Biasanya digunakan untuk memisahkan beberapa
+                            konten atau paragraf.</p>
+                        <p>Contoh:</p>
+                        <div
+                            class="not-prose rounded-lg overflow-auto dark:outline dark:outline-1 dark:outline-slate-600">
+                            <div class=codeblock--content>
+                                <div class=highlight>
+                                    <pre tabindex=0
+                                        style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:2;-o-tab-size:2;tab-size:2><code class=language-html data-lang=html><span style=display:flex><span><span style=color:#ff79c6>&lt;!DOCTYPE html&gt;</span>
+</span></span><span style=display:flex><span>&lt;<span style=color:#ff79c6>html</span> <span style=color:#50fa7b>lang</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;en&#34;</span>&gt;
+</span></span><span style=display:flex><span>    &lt;<span style=color:#ff79c6>head</span>&gt;
+</span></span><span style=display:flex><span>        &lt;<span style=color:#ff79c6>title</span>&gt;Tutorial Paragraf di HTML&lt;/<span style=color:#ff79c6>title</span>&gt;
+</span></span><span style=display:flex><span>    &lt;/<span style=color:#ff79c6>head</span>&gt;
+</span></span><span style=display:flex><span>    &lt;<span style=color:#ff79c6>body</span>&gt;
+</span></span><span style=display:flex><span>        &lt;<span style=color:#ff79c6>p</span>&gt;Ini adalah sebuah paragraf yang berisi beberapa kalimat.
+</span></span><span style=display:flex><span>        Saya sedang belajar HTML di Petani Kode. Saat ini Sedang,
+</span></span><span style=display:flex><span>        Belajar tentang paragraf.&lt;/<span style=color:#ff79c6>p</span>&gt;
+</span></span><span style=display:flex><span>        &lt;<span style=color:#ff79c6>hr</span> /&gt;
+</span></span><span style=display:flex><span>        &lt;<span style=color:#ff79c6>p</span>&gt;Paragraf adalah kumpulan dari beberapa kalimat yang saling
+</span></span><span style=display:flex><span>        mendukung. Punya ide pokok sebagai dasar dari paragraf itu sendiri.&lt;/<span style=color:#ff79c6>p</span>&gt;
+</span></span><span style=display:flex><span>    &lt;/<span style=color:#ff79c6>body</span>&gt;
+</span></span><span style=display:flex><span>&lt;/<span style=color:#ff79c6>html</span>&gt;</span></span></code></pre>
+                                </div>
+                            </div>
+                        </div>
+                        <p>Hasilnya:</p>
+                        <p>
+                        <figure class="not-prose mb-4"><img class='lazyload cursor-zoom-in max-w-full h-auto'
+                                src="https://www.petanikode.com/img/html/paragraf/tag-hr.png"
+                                data-src="https://www.petanikode.com/img/html/paragraf/tag-hr.png" alt="Tag hr" title
+                                x-data={}
+                                @click="$dispatch('lightbox-open', {type: 'img', src: '/img/html/paragraf/tag-hr.png'})"
+                                loading=lazy decoding=async></figure>
+                        </p>
+                        <h2 id=tag-pre>Tag <code>&lt;pre></code></h2>
+                        <p>Pada kasus tertentu, kita ingin menampilkan paragraf dengan format yang
+                            lebih spesifik. Contohnya seperti pantun dan puisi yang paragrafnya
+                            ditulis dengan garis baru dan juga indentasi.</p>
+                        <p>Hal ini bisa dilakukan dengan bantuan tag <code>&lt;br></code>. Namun ada juga
+                            tag lain yang bisa jadi alternatif, yakni tag <code>&lt;pre></code>.</p>
+                        <p>Tag <code>&lt;pre></code> <em>(preformatting)</em> merupakan tag yang digunakan untuk
+                            menampilkan
+                            teks atau paragraf dalam format yang sudah kita tentukan di HTML.</p>
+                        <p>Contoh:</p>
+                        <div
+                            class="not-prose rounded-lg overflow-auto dark:outline dark:outline-1 dark:outline-slate-600">
+                            <div class=codeblock--content>
+                                <div class=highlight>
+                                    <pre tabindex=0
+                                        style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:2;-o-tab-size:2;tab-size:2><code class=language-html data-lang=html><span style=display:flex><span><span style=color:#ff79c6>&lt;!DOCTYPE html&gt;</span>
+</span></span><span style=display:flex><span>&lt;<span style=color:#ff79c6>html</span> <span style=color:#50fa7b>lang</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;en&#34;</span>&gt;
+</span></span><span style=display:flex><span>&lt;<span style=color:#ff79c6>head</span>&gt;
+</span></span><span style=display:flex><span>    &lt;<span style=color:#ff79c6>title</span>&gt;Tutorial Paragraf di HTML&lt;/<span style=color:#ff79c6>title</span>&gt;
+</span></span><span style=display:flex><span>&lt;/<span style=color:#ff79c6>head</span>&gt;
+</span></span><span style=display:flex><span>&lt;<span style=color:#ff79c6>body</span>&gt;
+</span></span><span style=display:flex><span>&lt;<span style=color:#ff79c6>h1</span>&gt;Hujan Bulan Juni&lt;/<span style=color:#ff79c6>h1</span>&gt;
+</span></span><span style=display:flex><span>&lt;<span style=color:#ff79c6>p</span>&gt;oleh Sapardi Djoko Damono&lt;/<span style=color:#ff79c6>p</span>&gt;
+</span></span><span style=display:flex><span>&lt;<span style=color:#ff79c6>pre</span>&gt;
+</span></span><span style=display:flex><span>tak ada yang lebih tabah
+</span></span><span style=display:flex><span>dari hujan bulan Juni
+</span></span><span style=display:flex><span>dirahasiakannya rintik rindunya
+</span></span><span style=display:flex><span>kepada pohon berbunga itu
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>    tak ada yang lebih bijak
+</span></span><span style=display:flex><span>    dari hujan bulan Juni
+</span></span><span style=display:flex><span>    dihapusnya jejak-jejak kakinya
+</span></span><span style=display:flex><span>    yang ragu-ragu di jalan itu
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>tak ada yang lebih arif
+</span></span><span style=display:flex><span>dari hujan bulan Juni
+</span></span><span style=display:flex><span>dibiarkannya yang tak terucapkan
+</span></span><span style=display:flex><span>diserap akar pohon bunga itu
+</span></span><span style=display:flex><span>&lt;/<span style=color:#ff79c6>pre</span>&gt;
+</span></span><span style=display:flex><span>&lt;/<span style=color:#ff79c6>body</span>&gt;
+</span></span><span style=display:flex><span>&lt;/<span style=color:#ff79c6>html</span>&gt;</span></span></code></pre>
+                                </div>
+                            </div>
+                        </div>
+                        <p>Hasilnya:</p>
+                        <p>
+                        <figure class="not-prose mb-4"><img class='lazyload cursor-zoom-in max-w-full h-auto'
+                                src="https://www.petanikode.com/img/html/paragraf/pre.png"
+                                data-src="https://www.petanikode.com/img/html/paragraf/pre.png"
+                                alt="Tag pre untuk paragraf" title x-data={}
+                                @click="$dispatch('lightbox-open', {type: 'img', src: '/img/html/paragraf/pre.png'})"
+                                loading=lazy decoding=async></figure>
+                        </p>
+                        <p>Coba perhatikan!</p>
+                        <p>Paragraf yang kita buat di dalam kode HTML akan ditampilkan dengan format yang
+                            sama seperti yang kita tulis di sana.</p>
+                        <p>Biasanya tag <code>&lt;pre></code> sering digunakan untuk menampilkan source code.
+                            Karena, tag ini menggunakan font <em>Monospace</em> atau <em>Courier New</em> (di Windows).
+                        </p>
+                        <h2 id=tag-p-vs-tag-div>Tag <code>&lt;p></code> vs Tag <code>&lt;div></code></h2>
+                        <p>Tag <code>&lt;p></code> dan Tag <code>&lt;div></code>, memiliki perilaku yang hampir sama.
+                            Tapi tag <code>&lt;div></code>
+                            sebenarnya bukanlah tag untuk membuat paragraf, melainkan tag untuk membuat
+                            <em>layout</em> web.
+                        </p>
+                        <p>Kadang tag <code>&lt;div></code> sering &lsquo;disalahgunakan&rsquo; untuk membuat paragraf.
+                        </p>
+                        <p>Contoh:</p>
+                        <div
+                            class="not-prose rounded-lg overflow-auto dark:outline dark:outline-1 dark:outline-slate-600">
+                            <div class=codeblock--content>
+                                <div class=highlight>
+                                    <pre tabindex=0
+                                        style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:2;-o-tab-size:2;tab-size:2><code class=language-html data-lang=html><span style=display:flex><span><span style=color:#ff79c6>&lt;!DOCTYPE html&gt;</span>
+</span></span><span style=display:flex><span>&lt;<span style=color:#ff79c6>html</span> <span style=color:#50fa7b>lang</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;en&#34;</span>&gt;
+</span></span><span style=display:flex><span>    &lt;<span style=color:#ff79c6>head</span>&gt;
+</span></span><span style=display:flex><span>        &lt;<span style=color:#ff79c6>title</span>&gt;Tutorial Paragraf di HTML&lt;/<span style=color:#ff79c6>title</span>&gt;
+</span></span><span style=display:flex><span>    &lt;/<span style=color:#ff79c6>head</span>&gt;
+</span></span><span style=display:flex><span>    &lt;<span style=color:#ff79c6>body</span>&gt;
+</span></span><span style=display:flex><span>        &lt;<span style=color:#ff79c6>div</span>&gt;Ini adalah sebuah paragraf yang berisi beberapa kalimat.
+</span></span><span style=display:flex><span>        Saya sedang belajar HTML di Petani Kode. Saat ini Sedang,
+</span></span><span style=display:flex><span>        Belajar tentang paragraf.&lt;/<span style=color:#ff79c6>div</span>&gt;
+</span></span><span style=display:flex><span>        &lt;<span style=color:#ff79c6>div</span>&gt;Paragraf adalah kumpulan dari beberapa kalimat yang saling
+</span></span><span style=display:flex><span>        mendukung. Punya ide pokok sebagai dasar dari paragraf itu sendiri.&lt;/<span style=color:#ff79c6>div</span>&gt;
+</span></span><span style=display:flex><span>    &lt;/<span style=color:#ff79c6>body</span>&gt;
+</span></span><span style=display:flex><span>&lt;/<span style=color:#ff79c6>html</span>&gt;</span></span></code></pre>
+                                </div>
+                            </div>
+                        </div>
+                        <p>Ini boleh-boleh, saja. Tapi hasilnya tidak akan sama seperti tag <code>&lt;p></code>.</p>
+                        <p>
+                        <figure class="not-prose mb-4"><img class='lazyload cursor-zoom-in max-w-full h-auto'
+                                src="https://www.petanikode.com/img/html/paragraf/tag-p-vs-div.png"
+                                data-src="https://www.petanikode.com/img/html/paragraf/tag-p-vs-div.png"
+                                alt="Membuat paragraf dengan tag div" title x-data={}
+                                @click="$dispatch('lightbox-open', {type: 'img', src: '/img/html/paragraf/tag-p-vs-div.png'})"
+                                loading=lazy decoding=async></figure>
+                        </p>
+                        <p>Paragraf yang dibuat dengan tag <code>&lt;div></code> tidak akan
+                            memiliki jarak margin antar paragraf.</p>
+                        <p>Tag <code>&lt;div></code> biasanya digunakan untuk membungkus teks yang ada di luar artikel.
+                            Contoh seperti teks pada <em>footer</em>, <em>header</em>, <em>sidebar</em>, dll.</p>
+                        <p>Contoh:</p>
+                        <div
+                            class="not-prose rounded-lg overflow-auto dark:outline dark:outline-1 dark:outline-slate-600">
+                            <div class=codeblock--content>
+                                <div class=highlight>
+                                    <pre tabindex=0
+                                        style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:2;-o-tab-size:2;tab-size:2><code class=language-html data-lang=html><span style=display:flex><span><span style=color:#ff79c6>&lt;!DOCTYPE html&gt;</span>
+</span></span><span style=display:flex><span>&lt;<span style=color:#ff79c6>html</span> <span style=color:#50fa7b>lang</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;en&#34;</span>&gt;
+</span></span><span style=display:flex><span>    &lt;<span style=color:#ff79c6>head</span>&gt;
+</span></span><span style=display:flex><span>        &lt;<span style=color:#ff79c6>title</span>&gt;Tutorial Paragraf di HTML&lt;/<span style=color:#ff79c6>title</span>&gt;
+</span></span><span style=display:flex><span>    &lt;/<span style=color:#ff79c6>head</span>&gt;
+</span></span><span style=display:flex><span>    &lt;<span style=color:#ff79c6>body</span>&gt;
+</span></span><span style=display:flex><span>        &lt;<span style=color:#ff79c6>p</span>&gt;Ini adalah sebuah paragraf yang berisi beberapa kalimat.
+</span></span><span style=display:flex><span>        Saya sedang belajar HTML di Petani Kode. Saat ini Sedang,
+</span></span><span style=display:flex><span>        Belajar tentang paragraf.&lt;/<span style=color:#ff79c6>p</span>&gt;
+</span></span><span style=display:flex><span>        &lt;<span style=color:#ff79c6>p</span>&gt;Paragraf adalah kumpulan dari beberapa kalimat yang saling
+</span></span><span style=display:flex><span>        mendukung. Punya ide pokok sebagai dasar dari paragraf itu sendiri.&lt;/<span style=color:#ff79c6>p</span>&gt;
+</span></span><span style=display:flex><span>        &lt;<span style=color:#ff79c6>hr</span> /&gt;
+</span></span><span style=display:flex><span>        &lt;<span style=color:#ff79c6>footer</span>&gt;
+</span></span><span style=display:flex><span>            &lt;<span style=color:#ff79c6>div</span>&gt;&amp;copy; 2020 Belajar HTML by Petani Kode&lt;/<span style=color:#ff79c6>div</span>&gt;
+</span></span><span style=display:flex><span>        &lt;/<span style=color:#ff79c6>footer</span>&gt;
+</span></span><span style=display:flex><span>    &lt;/<span style=color:#ff79c6>body</span>&gt;
+</span></span><span style=display:flex><span>&lt;/<span style=color:#ff79c6>html</span>&gt;</span></span></code></pre>
+                                </div>
+                            </div>
+                        </div>
+                        <p>Hasilnya:</p>
+                        <p>
+                        <figure class="not-prose mb-4"><img class='lazyload cursor-zoom-in max-w-full h-auto'
+                                src="https://www.petanikode.com/img/html/paragraf/p-footer.png"
+                                data-src="https://www.petanikode.com/img/html/paragraf/p-footer.png"
+                                alt="Tag div untuk footer" title x-data={}
+                                @click="$dispatch('lightbox-open', {type: 'img', src: '/img/html/paragraf/p-footer.png'})"
+                                loading=lazy decoding=async></figure>
+                        </p>
+                        <h2 id=bonus-paragraph-style>Bonus: Paragraph Style</h2>
+                        <p>Sebenarnya ini ranah pembahasan tentang CSS bukan HTML.
+                            Karena itu, kamu boleh baca dan juga boleh tidak.</p>
+                        <p><strong>Paragraph Style</strong> adalah style CSS yang kita berikan kepada paragraf agar
+                            tampil lebih menarik.</p>
+                        <p>Berikut ini beberapa style yang bisa diberikan pada paragraf:</p>
+                        <h3 id=1-baris-pertama-masuk-ke-dalam>1. Baris Pertama Masuk ke Dalam</h3>
+                        <p>Baris pertama pada paragraf kadang sering ditulis masuk ke dalam atau ini juga
+                            disebut dengan indentasi.</p>
+                        <p>Contoh:</p>
+                        <p>
+                        <figure class="not-prose mb-4"><img class='lazyload cursor-zoom-in max-w-full h-auto'
+                                src="https://www.petanikode.com/img/html/paragraf/paragraf-indentasi.png"
+                                data-src="https://www.petanikode.com/img/html/paragraf/paragraf-indentasi.png"
+                                alt="Contoh Paragraf indentasi" title x-data={}
+                                @click="$dispatch('lightbox-open', {type: 'img', src: '/img/html/paragraf/paragraf-indentasi.png'})"
+                                loading=lazy decoding=async></figure>
+                        </p>
+                        <p>Bagaimanakah cara membuat yang seperti itu di HTML?</p>
+                        <p>Gampang!</p>
+                        <p>Kita bisa memanfaatkan style CSS.</p>
+                        <div
+                            class="not-prose rounded-lg overflow-auto dark:outline dark:outline-1 dark:outline-slate-600">
+                            <div class=codeblock--content>
+                                <div class=highlight>
+                                    <pre tabindex=0
+                                        style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:2;-o-tab-size:2;tab-size:2><code class=language-html data-lang=html><span style=display:flex><span><span style=color:#ff79c6>&lt;!DOCTYPE html&gt;</span>
+</span></span><span style=display:flex><span>&lt;<span style=color:#ff79c6>html</span> <span style=color:#50fa7b>lang</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;en&#34;</span>&gt;
+</span></span><span style=display:flex><span>&lt;<span style=color:#ff79c6>head</span>&gt;
+</span></span><span style=display:flex><span>    &lt;<span style=color:#ff79c6>title</span>&gt;Tutorial Paragraf di HTML&lt;/<span style=color:#ff79c6>title</span>&gt;
+</span></span><span style=display:flex><span>&lt;/<span style=color:#ff79c6>head</span>&gt;
+</span></span><span style=display:flex><span>&lt;<span style=color:#ff79c6>body</span>&gt;
+</span></span><span style=display:flex><span>&lt;<span style=color:#ff79c6>h1</span>&gt;Paragraf Indentasi&lt;/<span style=color:#ff79c6>h1</span>&gt;
+</span></span><span style=display:flex><span>&lt;<span style=color:#ff79c6>p</span> <span style=color:#50fa7b>style</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;text-indent: 45px;&#34;</span>&gt;Contoh ini baris pertama yang ditulis masuk ke dalam.
+</span></span><span style=display:flex><span>Baris kedua tetap ditulis seperti biasa. Dan juga baris
+</span></span><span style=display:flex><span>Ke-3 ditulis seperti biasa.&lt;/<span style=color:#ff79c6>p</span>&gt;
+</span></span><span style=display:flex><span>&lt;/<span style=color:#ff79c6>body</span>&gt;
+</span></span><span style=display:flex><span>&lt;/<span style=color:#ff79c6>html</span>&gt;</span></span></code></pre>
+                                </div>
+                            </div>
+                        </div>
+                        <p>Hasilnya:</p>
+                        <p>
+                        <figure class="not-prose mb-4"><img class='lazyload cursor-zoom-in max-w-full h-auto'
+                                src="https://www.petanikode.com/img/html/paragraf/hasil-p-indentasi.png"
+                                data-src="https://www.petanikode.com/img/html/paragraf/hasil-p-indentasi.png"
+                                alt="Hasil paragraf indentasi" title x-data={}
+                                @click="$dispatch('lightbox-open', {type: 'img', src: '/img/html/paragraf/hasil-p-indentasi.png'})"
+                                loading=lazy decoding=async></figure>
+                        </p>
+                        <p>Atribut <code>style</code> merupakan atribut untuk menambahkan style CSS. Pada contoh
+                            di atas kita menambahkan <code>text-indent</code> dengan nilai <code>45px</code>, nilai ini
+                            akan
+                            menentukan jarak (ke dalam) dari baris pertama.</p>
+                        <h3 id=2-warna-untuk-paragraf>2. Warna untuk Paragraf</h3>
+                        <p>Warna bisa kita berikan kepada teks dan background. Properti CSS yang
+                            digunakan untuk memberikan warna adalah <code>color</code> (untuk teks) dan
+                            <code>background-color</code> (untuk background).
+                        </p>
+                        <p>Contoh:</p>
+                        <div
+                            class="not-prose rounded-lg overflow-auto dark:outline dark:outline-1 dark:outline-slate-600">
+                            <div class=codeblock--content>
+                                <div class=highlight>
+                                    <pre tabindex=0
+                                        style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:2;-o-tab-size:2;tab-size:2><code class=language-html data-lang=html><span style=display:flex><span><span style=color:#ff79c6>&lt;!DOCTYPE html&gt;</span>
+</span></span><span style=display:flex><span>&lt;<span style=color:#ff79c6>html</span> <span style=color:#50fa7b>lang</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;en&#34;</span>&gt;
+</span></span><span style=display:flex><span>&lt;<span style=color:#ff79c6>head</span>&gt;
+</span></span><span style=display:flex><span>    &lt;<span style=color:#ff79c6>title</span>&gt;Tutorial Paragraf di HTML&lt;/<span style=color:#ff79c6>title</span>&gt;
+</span></span><span style=display:flex><span>&lt;/<span style=color:#ff79c6>head</span>&gt;
+</span></span><span style=display:flex><span>&lt;<span style=color:#ff79c6>body</span>&gt;
+</span></span><span style=display:flex><span>&lt;<span style=color:#ff79c6>h1</span>&gt;Warna untuk Paragraf&lt;/<span style=color:#ff79c6>h1</span>&gt;
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>&lt;<span style=color:#ff79c6>p</span> <span style=color:#50fa7b>style</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;color: blue;&#34;</span>&gt;Contoh paragraf dengan warna teks biru.
+</span></span><span style=display:flex><span>Ini baris kedua dari paragraf. Semua teks yang ada di dalam
+</span></span><span style=display:flex><span>paragraf ini  akan berwarna biru.&lt;/<span style=color:#ff79c6>p</span>&gt;
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>&lt;<span style=color:#ff79c6>p</span> <span style=color:#50fa7b>style</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;color: white; background-color:purple&#34;</span>&gt;Contoh paragraf dengan 
+</span></span><span style=display:flex><span>warna teks putih dan warna background-nya adalah ungu.
+</span></span><span style=display:flex><span>Ini baris kedua dari paragraf. Semua teks yang ada di dalam
+</span></span><span style=display:flex><span>paragraf ini  akan berwarna putih.&lt;/<span style=color:#ff79c6>p</span>&gt;
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>&lt;/<span style=color:#ff79c6>body</span>&gt;
+</span></span><span style=display:flex><span>&lt;/<span style=color:#ff79c6>html</span>&gt;</span></span></code></pre>
+                                </div>
+                            </div>
+                        </div>
+                        <p>Hasilnya:</p>
+                        <p>
+                        <figure class="not-prose mb-4"><img class='lazyload cursor-zoom-in max-w-full h-auto'
+                                src="https://www.petanikode.com/img/html/paragraf/paragraf-warna.png"
+                                data-src="https://www.petanikode.com/img/html/paragraf/paragraf-warna.png"
+                                alt="Warna untuk Paragraf" title x-data={}
+                                @click="$dispatch('lightbox-open', {type: 'img', src: '/img/html/paragraf/paragraf-warna.png'})"
+                                loading=lazy decoding=async></figure>
+                        </p>
+                        <h3 id=3-mengubah-jenis-font>3. Mengubah Jenis Font</h3>
+                        <p>Tidak suka dengan jenis font yang digunakan, kamu bisa menggantinya dengan
+                            style CSS.</p>
+                        <p>Caranya..</p>
+                        <p>Kita bisa gunakan properti <code>font-family</code> lalu diberikan nilai dengan nama
+                            font yang akan digunakan.</p>
+                        <p>Contoh:</p>
+                        <div
+                            class="not-prose rounded-lg overflow-auto dark:outline dark:outline-1 dark:outline-slate-600">
+                            <div class=codeblock--content>
+                                <div class=highlight>
+                                    <pre tabindex=0
+                                        style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:2;-o-tab-size:2;tab-size:2><code class=language-html data-lang=html><span style=display:flex><span><span style=color:#ff79c6>&lt;!DOCTYPE html&gt;</span>
+</span></span><span style=display:flex><span>&lt;<span style=color:#ff79c6>html</span> <span style=color:#50fa7b>lang</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;en&#34;</span>&gt;
+</span></span><span style=display:flex><span>&lt;<span style=color:#ff79c6>head</span>&gt;
+</span></span><span style=display:flex><span>    &lt;<span style=color:#ff79c6>title</span>&gt;Tutorial Paragraf di HTML&lt;/<span style=color:#ff79c6>title</span>&gt;
+</span></span><span style=display:flex><span>&lt;/<span style=color:#ff79c6>head</span>&gt;
+</span></span><span style=display:flex><span>&lt;<span style=color:#ff79c6>body</span>&gt;
+</span></span><span style=display:flex><span>&lt;<span style=color:#ff79c6>h1</span>&gt;Font untuk Paragraf&lt;/<span style=color:#ff79c6>h1</span>&gt;
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>&lt;<span style=color:#ff79c6>p</span> <span style=color:#50fa7b>style</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;font-family: Arial;&#34;</span>&gt;Ini adalah contoh paragraf yang
+</span></span><span style=display:flex><span>menggunakan font Arial. Semua teks pada paragraf ini akan menggunakan
+</span></span><span style=display:flex><span>font Arial. Arial adalah salah satu font yang umum digunakan pada
+</span></span><span style=display:flex><span>Windows.&lt;/<span style=color:#ff79c6>p</span>&gt;
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>&lt;<span style=color:#ff79c6>p</span> <span style=color:#50fa7b>style</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;font-family: &#39;Times New Roman&#39;&#34;</span>&gt;Ini adalah paragraf yang
+</span></span><span style=display:flex><span>menggunakan font Times New Roman. Font ini juga umum digunakan dalam
+</span></span><span style=display:flex><span>penulisan teks. Perhatikan penulisan Times New Roman pada style CSS,
+</span></span><span style=display:flex><span>ia diapit dengan tanda petik karena mengandung lebih dari satu kata.&lt;/<span style=color:#ff79c6>p</span>&gt;
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>&lt;/<span style=color:#ff79c6>body</span>&gt;
+</span></span><span style=display:flex><span>&lt;/<span style=color:#ff79c6>html</span>&gt;</span></span></code></pre>
+                                </div>
+                            </div>
+                        </div>
+                        <p>Hasilnya:</p>
+                        <p>
+                        <figure class="not-prose mb-4"><img class='lazyload cursor-zoom-in max-w-full h-auto'
+                                src="https://www.petanikode.com/img/html/paragraf/paragraf-font.png"
+                                data-src="https://www.petanikode.com/img/html/paragraf/paragraf-font.png"
+                                alt="Font untuk Paragraf" title x-data={}
+                                @click="$dispatch('lightbox-open', {type: 'img', src: '/img/html/paragraf/paragraf-font.png'})"
+                                loading=lazy decoding=async></figure>
+                        </p>
+                        <h2 id=apa-selanjutnya>Apa Selanjutnya?</h2>
+                        <p>Pada tutorial ini, kita sudah belajar beberapa tag:</p>
+                        <ul>
+                            <li><code>&lt;p></code> untuk membuat paragraf;</li>
+                            <li><code>&lt;hr></code> untuk membuat garis lurus;</li>
+                            <li><code>&lt;br></code> untuk membuat baris baru;</li>
+                            <li><code>&lt;div></code> untuk membuat paragraf di luar artikel atau layout;</li>
+                            <li><code>&lt;pre></code> untuk membuat paragraf dengan format yang sudah ditentukan.</li>
+                        </ul>
+                        <p>Ini adalah tag-tag dasar yang perlu diingat dalam membuat paragraf di HTML.</p>
+                        <p>Selanjutnya, silakan pelajari tentang:</p>
+                        <ul>
+                            <li><a class="font-medium hover:text-teal-600 active:text-teal-500 dark:hover:text-teal-400 dark:active:text-teal-300"
+                                    href="materi-4.html">Belajar HTML #04: Membuat Heading di HTML</a></li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+            <div class="col-lg-4 order-lg-1">
+                <div class="sidebar-container sticky-top"
+                    style="top: 80px; max-height: calc(100vh - 100px); overflow-y: auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">
+                    <!-- DAFTAR ISI TUTORIAL -->
+                    <div class="tutorial-list-container" id="daftar-isi">
+                        <div class="tutorial-list-title">
+                            <i class="bi bi-book"></i> Daftar isi tutorial
+                        </div>
+
+                        <a href="../index.html" class="tutorial-item inactive">
+                            <i class="bi bi-file-earmark-text"></i> Belajar HTML #01: Pengenalan Dasar HTML untuk Pemula
+                        </a>
+                        <a href="materi-2.html" class="tutorial-item inactive">
+                            <i class="bi bi-file-earmark-text"></i> Belajar HTML #02: Mengenal Tag, Elemen, dan Atribut
+                            dalam HTML
+                        </a>
+                        <a href="materi-3.html" class="tutorial-item active">
+                            <i class="bi bi-check-circle-fill"></i> Belajar HTML #03: Membuat Paragraf di HTML
+                        </a>
+                        <a href="materi-4.html" class="tutorial-item inactive">
+                            <i class="bi bi-file-earmark-text"></i> Belajar HTML #04: Membuat Heading di HTML
+                        </a>
+                        <a href="materi-5.html" class="tutorial-item inactive">
+                            <i class="bi bi-file-earmark-text"></i> Belajar HTML #05: Cara Membuat Komentar
+                        </a>
+                        <a href="materi-6.html" class="tutorial-item inactive">
+                            <i class="bi bi-file-earmark-text"></i> Belajar HTML #06: Text Formatting di HTML
+                        </a>
+                        <a href="materi-7.html" class="tutorial-item inactive">
+                            <i class="bi bi-file-earmark-text"></i> Belajar HTML #07: Membuat Link pada HTML
+                        </a>
+                        <a href="materi-8.html" class="tutorial-item inactive">
+                            <i class="bi bi-file-earmark-text"></i> Belajar HTML #08: Menampilkan Gambar di HTML
+                        </a>
+                        <a href="materi-9.html" class="tutorial-item inactive">
+                            <i class="bi bi-file-earmark-text"></i> Belajar HTML #09: Membuat List pada HTML
+                        </a>
+                        <a href="materi-10.html" class="tutorial-item inactive">
+                            <i class="bi bi-file-earmark-text"></i> Belajar HTML #10: Membuat Tabel pada HTML
+                        </a>
+                        <a href="materi-11.html" class="tutorial-item inactive">
+                            <i class="bi bi-file-earmark-text"></i> Belajar HTML #11: Membuat Form pada HTML
+                        </a>
+                        <a href="materi-12.html" class="tutorial-item inactive">
+                            <i class="bi bi-file-earmark-text"></i> Belajar HTML #12: Mengenal Elemen Semantik pada HTML
+                        </a>
+                        <a href="materi-13.html" class="tutorial-item inactive">
+                            <i class="bi bi-file-earmark-text"></i> Belajar HTML #13: Menampilkan Video pada HTML
+                        </a>
+                        <a href="materi-14.html" class="tutorial-item inactive">
+                            <i class="bi bi-file-earmark-text"></i> Belajar HTML #14: Menambahkan Audio pada HTML
+                        </a>
+                        <a href="materi-15.html" class="tutorial-item inactive">
+                            <i class="bi bi-file-earmark-text"></i> Belajar HTML #15: Membuat Project Web Pribadi dengan
+                            HTML
+                        </a>
+                        <a href="materi-16.html" class="tutorial-item inactive">
+                            <i class="bi bi-file-earmark-text"></i> Belajar HTML #16: Cara Hosting HTML di Netlify
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

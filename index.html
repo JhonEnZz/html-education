@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar HTML dari Nol: Pengenalan Dasar HTML untuk Pemula</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #f8f9fa; 
+            color: #333;
+            line-height: 1.7;
+        }
+        
+        /* Navbar */
+        .navbar {
+            background-color: #fff;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            padding: 15px 0;
+        }
+        .navbar-brand {
+            font-weight: 700;
+            color: #198754 !important;
+            font-size: 1.5rem;
+        }
+        .nav-link {
+            color: #555;
+            font-weight: 500;
+        }
+        .nav-link:hover {
+            color: #198754;
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        /* Typography */
+        h1 { font-size: 2.2rem; font-weight: 700; color: #212529; line-height: 1.3; margin-bottom: 15px; }
+        h2 { font-size: 1.5rem; font-weight: 700; color: #212529; margin-top: 35px; margin-bottom: 15px; }
+        h3 { font-size: 1.25rem; font-weight: 600; color: #212529; margin-top: 25px; margin-bottom: 10px; }
+        p { margin-bottom: 1.2rem; }
+        a.text-link { color: #198754; text-decoration: none; }
+        a.text-link:hover { text-decoration: underline; }
+        
+        .meta-info { color: #6c757d; font-size: 0.9rem; margin-bottom: 30px; }
+
+        /* Code & Pre */
+        code { 
+            background-color: #f1f3f5; 
+            padding: 2px 6px; 
+            border-radius: 4px; 
+            color: #d63384; 
+            font-family: Consolas, monospace; 
+            font-size: 0.9em;
+        }
+        pre { 
+            background-color: #212529; 
+            padding: 20px; 
+            border-radius: 6px; 
+            overflow-x: auto; 
+            color: #f8f9fa; 
+            font-family: Consolas, monospace;
+            margin-bottom: 20px;
+        }
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        blockquote {
+            border-left: 4px solid #198754;
+            padding-left: 20px;
+            margin-left: 0;
+            color: #555;
+            font-style: italic;
+            background: #f8f9fa;
+            padding: 15px 20px;
+            border-radius: 0 4px 4px 0;
+        }
+
+        /* Daftar Isi Tutorial (Sesuai Gambar) */
+        .tutorial-list-container {
+            margin-top: 0px;
+            margin-bottom: 30px;
+        }
+        .tutorial-list-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .tutorial-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+        
+        /* Active State (Teal/Green) */
+        .tutorial-item.active {
+            background-color: #14a38b; /* Warna hijau kebiruan */
+            color: #fff;
+            font-weight: 500;
+        }
+        .tutorial-item.active i {
+            color: #fff;
+        }
+        
+        /* Inactive State (Light Gray) */
+        .tutorial-item.inactive {
+            background-color: #f1f5f9;
+            color: #334155;
+        }
+        .tutorial-item.inactive:hover {
+            background-color: #e2e8f0;
+        }
+        .tutorial-item i {
+            margin-right: 12px;
+            font-size: 1.1rem;
+        }
+        .tutorial-item.inactive i {
+            color: #64748b;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Navbar Web Edukasi -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-braces"></i> WebEdu
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto gap-3">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#daftar-isi">Materi</a></li>
+                    </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Konten Artikel -->
+    <div class="container my-5">
+        <div class="row">
+            <div class="col-lg-8 mb-4 order-lg-2">
+                <div class="main-container" style="margin: 0; max-width: 100%;">
+                    <header class="mb-4">
+                <h1>Belajar HTML dari Nol: Pengenalan Dasar HTML untuk Pemula</h1>
+                <div class="meta-info p-4 mb-4 rounded-4 border bg-white shadow-sm">
+                    <div class="d-flex align-items-center justify-content-between mb-3 border-bottom pb-3">
+                        <div class="d-flex align-items-center">
+                            <div class="bg-success bg-opacity-10 rounded-circle p-2 me-3 d-flex justify-content-center align-items-center" style="width: 42px; height: 42px;">
+                                <i class="bi bi-building text-success fs-5"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-0 fw-bold text-dark">Universitas Siber Asia</h6>
+                                <span class="text-muted small"><i class="bi bi-journal-code me-1"></i> Tugas Pemrograman Web</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <p class="text-muted small mb-3 text-uppercase fw-bold" style="letter-spacing: 1px;"><i class="bi bi-people-fill me-1"></i> Disusun Oleh Kelompok:</p>
+                    <div class="row g-3">
+                        <div class="col-md-6 col-lg-4">
+                            <div class="d-flex align-items-center p-2 rounded-3 hover-bg-light transition-all">
+                                <div class="bg-light rounded-circle p-2 me-3 d-flex justify-content-center align-items-center border" style="width: 38px; height: 38px;">
+                                    <i class="bi bi-person text-secondary"></i>
+                                </div>
+                                <div>
+                                    <div class="fw-bold" style="font-size: 0.95rem; color: #334155;">Eka Syamsuri Nasution</div>
+                                    <div class="text-muted" style="font-size: 0.8rem; font-family: monospace;">NIM: 250401010106</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="d-flex align-items-center p-2 rounded-3 hover-bg-light transition-all">
+                                <div class="bg-light rounded-circle p-2 me-3 d-flex justify-content-center align-items-center border" style="width: 38px; height: 38px;">
+                                    <i class="bi bi-person text-secondary"></i>
+                                </div>
+                                <div>
+                                    <div class="fw-bold" style="font-size: 0.95rem; color: #334155;">Rizki Husni Mubarak</div>
+                                    <div class="text-muted" style="font-size: 0.8rem; font-family: monospace;">NIM: 250401010578</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="d-flex align-items-center p-2 rounded-3 hover-bg-light transition-all">
+                                <div class="bg-light rounded-circle p-2 me-3 d-flex justify-content-center align-items-center border" style="width: 38px; height: 38px;">
+                                    <i class="bi bi-person text-secondary"></i>
+                                </div>
+                                <div>
+                                    <div class="fw-bold" style="font-size: 0.95rem; color: #334155;">Rizal Efendi</div>
+                                    <div class="text-muted" style="font-size: 0.8rem; font-family: monospace;">NIM: 250401010058</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="d-flex align-items-center p-2 rounded-3 hover-bg-light transition-all">
+                                <div class="bg-light rounded-circle p-2 me-3 d-flex justify-content-center align-items-center border" style="width: 38px; height: 38px;">
+                                    <i class="bi bi-person text-secondary"></i>
+                                </div>
+                                <div>
+                                    <div class="fw-bold" style="font-size: 0.95rem; color: #334155;">Jhon Rihot Manik</div>
+                                    <div class="text-muted" style="font-size: 0.8rem; font-family: monospace;">NIM: 250401010114</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="d-flex align-items-center p-2 rounded-3 hover-bg-light transition-all">
+                                <div class="bg-light rounded-circle p-2 me-3 d-flex justify-content-center align-items-center border" style="width: 38px; height: 38px;">
+                                    <i class="bi bi-person text-secondary"></i>
+                                </div>
+                                <div>
+                                    <div class="fw-bold" style="font-size: 0.95rem; color: #334155;">Perdiyansyah</div>
+                                    <div class="text-muted" style="font-size: 0.8rem; font-family: monospace;">NIM: 250401010580</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <article>
+                
+                <div class="text-center mb-4">
+                    <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Belajar Coding" class="img-fluid rounded" style="max-height: 300px; width: 100%; object-fit: cover;">
+                </div>
+                <p><strong>HTML</strong> memang bahasa yang <em>wajib</em> dipelajari, bagi yang mau menjadi web developer.</p>
+                <p>Karena…</p>
+                <p>HTML merupakan bahasa dasar untuk membuat web.</p>
+                <p>Saya yakin, kamu sudah pernah mendengar HTML sebelumnya. Tapi tidak ada salahnya membaca kembali artikel ini.</p>
+                <p>Pada tutorial ini, kita akan benar-benar membahas dari nol hingga kamu bisa membuat halaman HTML sendiri.</p>
+                <p>Baiklah…</p>
+                <p>Mari kita mulai!</p>
+
+                <p>Mari kita lihat pengertian HTML menurut wikipedia:</p>
+                <blockquote>
+                    HTML atau HyperText Markup Language merupakan sebuah bahasa markah untuk membuat halaman web.
+                </blockquote>
+                
+                <p>Paham kan maksudnya?</p>
+                <p>Kalau belum paham, sini saya jelaskan…</p>
+                <p>Jadi, HTML itu adalah sebuah bahasa yang menggunakan markup atau penanda untuk membuat halaman web.</p>
+                <p>Penanda atau markup ini, nanti akan kita sebut dengan Tag.</p>
+                <p>HTML berperan untuk menentukan struktur konten dan tampilan dari sebuah web.</p>
+                
+                <p>Kalau kita ibaratkan nih..</p>
+                <p>HTML itu seperti batu bata untuk membangun rumah. Batu bata ini dapat disusun, hingga menjadi fondasi dasar.</p>
+                <p>Dalam membuat halaman web, HTML tidak sendirian. Ada bahasa lain lagi yang menjadi pelengkapnya, yakni CSS dan Javascript.</p>
+                <p>CSS adalah bahasa khusus yang digunakan untuk memperindah tampilan web.</p>
+                <p>Lalu Javascript bertugas untuk membuat halaman web menjadi hidup. Karena dengan Javascript, kita dapat menentukan fungsi-fungsi maupun efek yang akan diterapkan di website.</p>
+                
+                <p>Oke, saya anggap kamu sudah paham tentang apa itu HTML serta peranannya dalam pembuatan web.</p>
+                <p>Berikutnya, biar lebih paham.. kita akan membahas sejarah dan asal-usul HTML.</p>
+
+                <h2>Sejarah dan Asal-usul HTML</h2>
+                <p>Cerita awal kemunculan HTML dimulai dari tahun 1980..</p>
+                <p>Saat itu seorang ilmuan bernama Tim Berners-Lee sedang bekerja di CERN.</p>
+                <p>CERN sendiri bukanlah perusahaan yang berkaitan tentang teknologi maupun internet. CERN adalah singkatan dari bahasa prancis: Conseil Européen pour la Recherche Nucléaire. Yang artinya: Komisi Eropa untuk Penelitian Fisika Nuklir.</p>
+                <p>Para peneliti di CERN membutuhkan sebuah cara atau sistem agar bisa saling berbagi dokumen hasil penelitian.</p>
+                <p>Tim kemudian mencoba membuat ENQUIRE. Ini adalah software hypertext yang akan digunakan untuk berbagi dokumen.</p>
+                <p>Lalu di tahun 1989, Tim memperkenalkan ide tentang hypertext berbasis internet. Ini nantinya akan menjadi cikal-bakal HTML.</p>
+                
+                <p>Pada akhir tahun 1991, Tim Berners-Lee menerbitkan dokumen yang berjudul: “HTML Tags”. Dokumen ini berisi penjelasan tentang 18 tags awal yang menjadi konsep dasar HTML.</p>
+                <p>HTML sebenarnya dirancang berdasarkan pada konsep bahasa markup yang dikenal dengan SGML (Standard Generalized Markup Language).</p>
+                <p>Bisa dibilang.. HTML adalah implementasi dari SGML.</p>
+                <p>Kalau kita lihat, beberapa tag seperti <code>&lt;title&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;li&gt;</code>, dan <code>&lt;h1&gt;</code> sampai <code>&lt;h6&gt;</code> berasal dari SGML. Namun, tidak semua yang ada di HTML berasal dari SGML. Salah satunya adalah Hyperlink, yang murni hasil pemikiran Tim Berners-Lee.</p>
+
+                <h2>Perkembangan dan Versi HTML</h2>
+                <p>HTML punya beberapa versi, dari versi yang paling tua hingga yang terbaru. Berikut ini perkembangan versi HTML:</p>
+                <ul>
+                    <li>[Draft] HTML 1.0 (Juni 1993) adalah versi HTML pertama, namun tidak resmi dirilis;</li>
+                    <li>HTML 2.0 (24 November 1995) adalah versi HTML kedua yang resmi pertama kali beredar di pasaran dan dirilis oleh IETF;</li>
+                    <li>[Draft] HTML 3.0 (28 Maret 1995) versi ini gagal beredar, karena banyak perubahan yang memicu perdebatan;</li>
+                    <li>HTML 3.2 (14 Januari 1997) versi resmi yang dirilis W3C pertama kali.</li>
+                    <li>HTML 4.0 (24 April 1998) versi pengembangan dari yang sebelumnya;</li>
+                    <li>HTML 4.01 (24 Desember 1999) versi perbaikan dari HTML 4.0;</li>
+                    <li>XHTML 1.0 (26 Januari 2000) pengembangan dari HTML 4.01 dengan mengadopsi XML;</li>
+                    <li>XHTML 2.0 (Augustus 2002—Juli 2006) versi kedua dari XHTML;</li>
+                    <li>HTML 5 (28 Oktober 2014) versi html saat ini.</li>
+                </ul>
+
+                <p>Versi [draft] adalah versi yang tidak resmi dirilis ke pasaran. Bentuknya cuma masih dalam draft spesifikasi saja. Artinya.. Tidak ada yang menggunakan versi [draft] untuk membuat web.</p>
+                <p>Lalu, versi mana yang akan kita pakai? Tentunya versi terbaru, yakni HTML 5.</p>
+
+                <h2>Membuat Dokumen HTML Pertamamu</h2>
+                <p>Kini tiba saatnya, kamu harus mencoba sendiri membuat dokumen HTML. Caranya sangat mudah.</p>
+                <p>Mari kita mulai dengan membuka teks editor (seperti Visual Studio Code atau Notepad), lalu tulislah kode berikut:</p>
+
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;title&gt;Belajar HTML #01&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;p&gt;Hello World!&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+                <p>Setelah itu, simpan dengan nama <code>hello-world.html</code>.</p>
+                <p>Tips: buat kamu yang menggunakan Notepad di Windows, simpanlah nama filenya dengan menggunakan tanda petik <code>"hello-world.html"</code> agar ekstensinya <code>.html</code>, bukan <code>.txt</code>.</p>
+                <p>Sekarang cobalah buka file <code>hello-world.html</code> dengan web browser.. Selamat! Kita sudah berhasil membuat halaman web pertama dengan HTML.</p>
+
+                <h2>Penjelasan Struktur Dasar HTML</h2>
+                <p>Kalau kita perhatikan.. struktur dasar kode HTML terdiri dari tiga bagian penting:</p>
+                <ol>
+                    <li>Bagian Deklarasi</li>
+                    <li>Bagian HEAD</li>
+                    <li>Bagian BODY</li>
+                </ol>
+                
+                <h3>1. Bagian Deklarasi</h3>
+                <p>Coba perhatikan kode pada baris pertama: <code>&lt;!DOCTYPE html&gt;</code>. Ini adalah tag deklarasi untuk menyatakan tipe dokumen dan versinya. Pada contoh di atas, kita menyatakan dokumen ini bertipe HTML dan versinya adalah HTML 5.</p>
+                
+                <h3>2. Bagian HEAD</h3>
+                <p>Bagian HEAD adalah bagian kepala dari HTML. Dimulai dari tag <code>&lt;head&gt;</code> dan ditutup dengan <code>&lt;/head&gt;</code>. Pada bagian HEAD, biasanya digunakan untuk menuliskan tag-tag yang akan dibaca oleh mesin, seperti tag <code>&lt;title&gt;</code> untuk judul.</p>
+                
+                <h3>3. Bagian BODY</h3>
+                <p>Bagian BODY adalah bagian yang akan ditampilkan pada web browser. Penulisannya di mulai dari tag <code>&lt;body&gt;</code> dan ditutup dengan <code>&lt;/body&gt;</code>. Di sinilah nanti kita akan banyak menuliskan konten dengan berbagai macam tag seperti paragraf <code>&lt;p&gt;</code>.</p>
+                
+                <p>Nah, sampai di sini dulu tutorial pertama ini.. Jika ada yang belum jelas, bisa ditanyakan melalui komentar.</p>
+
+
+                <hr class="my-5">
+                
+                <h2 id="kurikulum">Kurikulum HTML</h2>
+                <p>Berikut adalah ringkasan materi yang akan Anda pelajari dalam kelas ini:</p>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover">
+                        <thead class="table-success">
+                            <tr>
+                                <th>No</th>
+                                <th>Topik Materi</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>1</td><td>Pengenalan & Struktur Dasar</td><td><strong>Wajib</strong></td></tr>
+                            <tr><td>2</td><td>Teks, Paragraf & Heading</td><td><strong>Wajib</strong></td></tr>
+                            <tr><td>3</td><td>Media (Gambar, Audio, Video)</td><td><em>Disarankan</em></td></tr>
+                            <tr><td>4</td><td>Tabel & Form</td><td><em>Disarankan</em></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+
+
+                <hr class="my-5">
+                
+                <h2 id="kontak">Punya Pertanyaan?</h2>
+                <p>Jika ada materi yang kurang jelas, silakan kirimkan pertanyaan Anda melalui form di bawah ini:</p>
+                <form id="contactForm" class="p-4 border rounded bg-light" onsubmit="return validateForm(event)">
+                    <div class="mb-3">
+                        <label for="nama" class="form-label">Nama Lengkap <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="nama" placeholder="Masukkan nama Anda">
+                    </div>
+                    <div class="mb-3">
+                        <label for="pesan" class="form-label">Pertanyaan <span class="text-danger">*</span></label>
+                        <textarea class="form-control" id="pesan" rows="4" placeholder="Tuliskan pertanyaan Anda di sini..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success">Kirim Pesan</button>
+                </form>
+
+                <script>
+                    function validateForm(e) {
+                        e.preventDefault();
+                        var nama = document.getElementById('nama').value;
+                        var pesan = document.getElementById('pesan').value;
+                        if(nama.trim() === '' || pesan.trim() === '') {
+                            alert('Mohon isi nama dan pertanyaan Anda terlebih dahulu.');
+                        } else {
+                            alert('Terima kasih, ' + nama + '! Pertanyaan Anda telah terkirim.');
+                            document.getElementById('contactForm').reset();
+                        }
+                    }
+                </script>
+            </article>
+                </div>
+            </div>
+            <div class="col-lg-4 order-lg-1">
+                <div class="sidebar-container sticky-top" style="top: 80px; max-height: calc(100vh - 100px); overflow-y: auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">
+                    <!-- DAFTAR ISI TUTORIAL (Sesuai Gambar dari User) -->
+            <div class="tutorial-list-container" id="daftar-isi">
+                <div class="tutorial-list-title">
+                    <i class="bi bi-book"></i> Daftar isi tutorial
+                </div>
+                
+                <a href="index.html" class="tutorial-item active">
+                    <i class="bi bi-check-circle-fill"></i>
+                    Belajar HTML #01: Pengenalan Dasar HTML untuk Pemula
+                </a>
+                <a href="materi/materi-2.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i>
+                    Belajar HTML #02: Mengenal Tag, Elemen, dan Atribut dalam HTML
+                </a>
+                <a href="materi/materi-3.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i>
+                    Belajar HTML #03: Membuat Paragraf di HTML
+                </a>
+                <a href="materi/materi-4.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i>
+                    Belajar HTML #04: Membuat Heading di HTML
+                </a>
+                <a href="materi/materi-5.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i>
+                    Belajar HTML #05: Cara Membuat Komentar
+                </a>
+                <a href="materi/materi-6.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i>
+                    Belajar HTML #06: Text Formatting di HTML
+                </a>
+                <a href="materi/materi-7.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i>
+                    Belajar HTML #07: Membuat Link pada HTML
+                </a>
+                <a href="materi/materi-8.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i>
+                    Belajar HTML #08: Menampilkan Gambar di HTML
+                </a>
+                <a href="materi/materi-9.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i>
+                    Belajar HTML #09: Membuat List pada HTML
+                </a>
+                <a href="materi/materi-10.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i>
+                    Belajar HTML #10: Membuat Tabel pada HTML
+                </a>
+                <a href="materi/materi-11.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i>
+                    Belajar HTML #11: Membuat Form pada HTML
+                </a>
+                <a href="materi/materi-12.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i>
+                    Belajar HTML #12: Mengenal Elemen Semantik pada HTML
+                </a>
+                <a href="materi/materi-13.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i>
+                    Belajar HTML #13: Menampilkan Video pada HTML
+                </a>
+                <a href="materi/materi-14.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i>
+                    Belajar HTML #14: Menambahkan Audio pada HTML
+                </a>
+                <a href="materi/materi-15.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i>
+                    Belajar HTML #15: Membuat Project Web Pribadi dengan HTML
+                </a>
+                <a href="materi/materi-16.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i>
+                    Belajar HTML #16: Cara Hosting HTML di Netlify
+                </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

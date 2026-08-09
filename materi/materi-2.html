@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar HTML #02: Mengenal Tag, Elemen, dan Atribut dalam HTML</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #f8f9fa; 
+            color: #333;
+            line-height: 1.7;
+        }
+        
+        .navbar {
+            background-color: #fff;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            padding: 15px 0;
+        }
+        .navbar-brand {
+            font-weight: 700;
+            color: #198754 !important;
+            font-size: 1.5rem;
+        }
+        .nav-link {
+            color: #555;
+            font-weight: 500;
+        }
+        .nav-link:hover {
+            color: #198754;
+        }
+
+        .main-container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        h1 { font-size: 2.2rem; font-weight: 700; color: #212529; line-height: 1.3; margin-bottom: 15px; }
+        h2 { font-size: 1.5rem; font-weight: 700; color: #212529; margin-top: 35px; margin-bottom: 15px; }
+        h3 { font-size: 1.25rem; font-weight: 600; color: #212529; margin-top: 25px; margin-bottom: 10px; }
+        p { margin-bottom: 1.2rem; }
+        a.text-link { color: #198754; text-decoration: none; }
+        a.text-link:hover { text-decoration: underline; }
+        
+        img { max-width: 100%; height: auto; border-radius: 5px; margin: 15px 0; }
+        iframe { max-width: 100%; }
+        svg { max-width: 20px; max-height: 20px; } /* Prevent huge SVGs */
+        
+        .meta-info { color: #6c757d; font-size: 0.9rem; margin-bottom: 30px; }
+
+        code { 
+            background-color: #f1f3f5; 
+            padding: 2px 6px; 
+            border-radius: 4px; 
+            color: #d63384; 
+            font-family: Consolas, monospace; 
+            font-size: 0.9em;
+        }
+        pre { 
+            background-color: #212529; 
+            padding: 20px; 
+            border-radius: 6px; 
+            overflow-x: auto; 
+            color: #f8f9fa; 
+            font-family: Consolas, monospace;
+            margin-bottom: 20px;
+        }
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        blockquote {
+            border-left: 4px solid #198754;
+            padding-left: 20px;
+            margin-left: 0;
+            color: #555;
+            font-style: italic;
+            background: #f8f9fa;
+            padding: 15px 20px;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .tutorial-list-container {
+            margin-top: 0px;
+            margin-bottom: 30px;
+        }
+        .tutorial-list-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .tutorial-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+        
+        .tutorial-item.active {
+            background-color: #14a38b;
+            color: #fff;
+            font-weight: 500;
+        }
+        .tutorial-item.active i { color: #fff; }
+        
+        .tutorial-item.inactive {
+            background-color: #f1f5f9;
+            color: #334155;
+        }
+        .tutorial-item.inactive:hover { background-color: #e2e8f0; }
+        .tutorial-item i { margin-right: 12px; font-size: 1.1rem; }
+        .tutorial-item.inactive i { color: #64748b; }
+        
+        .empty-ads { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">
+                <i class="bi bi-braces"></i> WebEdu
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto gap-3">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#daftar-isi">Materi</a></li>
+                    </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <div class="row">
+            <div class="col-lg-8 mb-4 order-lg-2">
+                <div class="main-container" style="margin: 0; max-width: 100%;">
+                    <header class="mb-4">
+                <h1>Belajar HTML #02: Mengenal Tag, Elemen, dan Atribut dalam HTML</h1>
+                <div class="meta-info" style="line-height: 1.8; color: #64748b; margin-bottom: 25px;">
+                    <i class="bi bi-building me-1"></i> Universitas Siber Asia &nbsp;&bull;&nbsp; 
+                    <i class="bi bi-book me-1"></i> Pemrograman Web
+                </div>
+            </header>
+
+            <article>
+<p><figure class="not-prose mb-4"><img class='lazyload cursor-zoom-in max-w-full h-auto' src="https://placehold.co/800x400/198754/FFFFFF.png?text=Belajar%20HTML%20%2302%5CnMengenal%20Tag%2C%20Elemen%2C%20dan%20Atribut" data-src="https://placehold.co/800x400/198754/FFFFFF.png?text=Belajar%20HTML%20%2302%5CnMengenal%20Tag%2C%20Elemen%2C%20dan%20Atribut" alt="Pengertian tag, elemen, dan atribut pada HTML" title x-data={} @click="$dispatch('lightbox-open', {type: 'img', src: '/img/html/html.png'})" loading=lazy decoding=async></figure></p><p>Tag, elemen, dan atribut merupakan tiga bagian penting yang ada di dalam HTML.
+Bagi kamu yang baru belajar HTML, wajib hukumnya untuk mengetahui ketiga Hal ini.</p><p>Apa itu Tag?</p><p>Apa itu Elemen?</p><p>Apa itu Atribut?</p><p>Serta apa perbedaan Tag, Elemen, dan Atribut?</p><p>Mari kita bahas&mldr;</p><div class="empty-ads h-fit mix-h-[90px] max-w-full" id=div-gpt-ad-multibanner1></div><h2 id=apa-itu-tag>Apa itu Tag?</h2><p>Tag adalah sebuah <strong>penanda awalan</strong> dan <strong>akhiran</strong> dari sebuah <strong>elemen</strong> di HTML.
+Tag dibuat dengan kurung sudut (<code>&lt;...></code>), lalu di dalamnya berisi nama tag
+dan kadang juga ditambahkan dengan atribut.</p><p>Contoh: <code>&lt;p></code>, <code>&lt;a></code>, <code>&lt;body></code>, <code>&lt;head></code>, dan sebagainya.</p><p>Tag selalu ditulis berpasangan. Ada tag pembuka dan ada tag penutupnya.
+Namun, ada juga beberapa
+<a class="font-medium hover:text-teal-600 active:text-teal-500 dark:hover:text-teal-400 dark:active:text-teal-300" href=https://www.petanikode.com/html-tag-tanpa-penutup/ target="_blank">tag yang tidak memiliki pasangan penutup</a>.
+Tag penutup ditulis dengan menambahkan garis miring (<code>/</code>) di depan nama tag.</p><p><figure class="not-prose mb-4"><img class='lazyload cursor-zoom-in max-w-full h-auto' src="https://www.petanikode.com/img/html/tag/tag.png" data-src="https://www.petanikode.com/img/html/tag/tag.png" alt="Penulisan tag pada HTML" title x-data={} @click="$dispatch('lightbox-open', {type: 'img', src: '/img/html/tag/tag.png'})" loading=lazy decoding=async></figure></p><p>Setiap tag memiliki fungsi masing-masing. Ada yang digunakan untuk membuat
+judul, membuat link, membuat paragraf, heading, dan lain-lain.</p><p>Masih ingat sejarah HTML?</p><p>Dulu.. awalnya HTML cuma punya <strong>18 tag</strong>. Sekarang HTML sudah punya sekitar
+<strong>250</strong> tag.</p><p>Wah! banyak ya.</p><p>Apa semua tag ini harus kita hafal?</p><p>Jawabannya:</p><p><strong>Tidak harus</strong>, saja juga tidak bisa menghafal semuanya. Cukup ketahui tag-tag
+dasar saja.</p><p>Berikut ini daftar tag-tag dasar, yang menurut saya harus kamu ingat.</p><table><thead><tr><th>Tag</th><th>Fungsi</th></tr></thead><tbody><tr><td><code>&lt;html></code></td><td>untuk memulai dokumen HTML</td></tr><tr><td><code>&lt;head></code></td><td>untuk membuat bagian head</td></tr><tr><td><code>&lt;body></code></td><td>untuk membuat bagian body</td></tr><tr><td><code>&lt;h1></code> sampai <code>&lt;h6></code></td><td><a class="font-medium hover:text-teal-600 active:text-teal-500 dark:hover:text-teal-400 dark:active:text-teal-300" href="materi-4.html">untuk membuat heading pada artikel</a></td></tr><tr><td><code>&lt;p></code></td><td><a class="font-medium hover:text-teal-600 active:text-teal-500 dark:hover:text-teal-400 dark:active:text-teal-300" href="materi-3.html">untuk membuat paragraf</a></td></tr><tr><td><code>&lt;!-- --></code></td><td>untuk membuat komentar</td></tr></tbody></table><p>Beberapa tag ini sudah kita coba pada
+<a class="font-medium hover:text-teal-600 active:text-teal-500 dark:hover:text-teal-400 dark:active:text-teal-300" href=https://www.petanikode.com/html-dasar/ target="_blank">tutorial pertama</a>
+dan juga ada yang belum.</p><p>Tenang saja.. Nanti juga saya akan perkenalkan tag-tag lain yang umum digunakan
+dalam pembuatan web.</p><p>Untuk saat ini, cukup pahami: <strong>Apa itu tag dan cara menulisnya</strong>.</p><h3 id=cara-menulis-tag-html-yang-benar>Cara Menulis Tag HTML yang Benar!</h3><p>Beberapa orang kadang sering salah dalam menuliskan tag. Ada yang lupa menutup,
+ada yang salah mengetik namanya, dan semacamnya.</p><p>Berikut ini beberapa saran yang perlu diikuti agar bisa menulis tag dengan benar:</p><h4 id=1-tag-tag-wajib>1. Tag-tag wajib</h4><p>Ada beberapa tag yang wajib ada di HTML. Tag ini harus kamu tulis.. kalau tidak,
+bisa jadi kode HTML-mu akan error menurut validator W3C.</p><p>Berikut ini daftar tag yang wajib ada di HTML:</p><ul><li><code>&lt;!DOCTYPE html></code> &mdash; untuk deklarasi type dokumen;</li><li><code>&lt;html></code> &mdash; tag utama dalam HTML;</li><li><code>&lt;head></code> &mdash; untuk bagian kepala dari dokumen;</li><li><code>&lt;title></code> &mdash; untuk judul web;</li><li><code>&lt;body></code> &mdash; untuk bagian body dari dokumen.</li></ul><h4 id=2-gunakan-huruf-kecil>2. Gunakan Huruf Kecil</h4><p>Hindari menggunakan huruf besar dalam menuliskan nama tag dan sebaiknya gunakan
+huruf kecil saja.</p><p>Huruf kecil lebih gampang diketik dan juga akan membuat kode HTML terlihat
+lebih bersih dan rapi.</p><p>Contoh: (bagus)</p><div class="not-prose rounded-lg overflow-auto dark:outline dark:outline-1 dark:outline-slate-600"><div class=codeblock--content><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:2;-o-tab-size:2;tab-size:2><code class=language-html data-lang=html><span style=display:flex><span>&lt;<span style=color:#ff79c6>body</span>&gt;
+</span></span><span style=display:flex><span>&lt;<span style=color:#ff79c6>p</span>&gt;Belajar tentang tag di HTML&lt;/<span style=color:#ff79c6>p</span>&gt;
+</span></span><span style=display:flex><span>&lt;/<span style=color:#ff79c6>body</span>&gt; </span></span></code></pre></div></div></div><p>Contoh: (buruk)</p><div class="not-prose rounded-lg overflow-auto dark:outline dark:outline-1 dark:outline-slate-600"><div class=codeblock--content><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:2;-o-tab-size:2;tab-size:2><code class=language-html data-lang=html><span style=display:flex><span>&lt;<span style=color:#ff79c6>BODY</span>&gt;
+</span></span><span style=display:flex><span>&lt;<span style=color:#ff79c6>P</span>&gt;Belajar tentang tag di HTML&lt;/<span style=color:#ff79c6>P</span>&gt;
+</span></span><span style=display:flex><span>&lt;/<span style=color:#ff79c6>BODY</span>&gt; </span></span></code></pre></div></div></div><p>Tapi khusus untuk tag <code>&lt;!DOCTYPE html></code>.. ia ditulis dengan huruf besar.
+Sebenarnya bisa juga dengan huruf kecil dan akan valid menurut validator W3C.</p><p>Tapi untuk dokumen XHTML, menggunakan <code>DOCTYPE</code> dengan huruf kecil akan
+mengakibatkan error.</p><h4 id=3-pastikan-menutup-tag-dengan-benar>3. Pastikan Menutup Tag dengan Benar</h4><p>Tag HTML nantinya akan ditulis bertumpuk-tumpuk. Artinya, di dalam tag ada tag
+lagi. Kadang kita sering salah dalam menutup tag yang bertumpuk ini. Akibatnya,
+kode HTML kita tidak valid.</p><p>Tapi tenang saja.. saya punya resep agar kamu mudah mengingatnya:</p><iframe src="https://web.facebook.com/plugins/post.php?href=https%3a%2f%2fweb.facebook.com%2fpetanikode%2fphotos%2fa.143463402503928%2f536250499891881%2f&width=500" width=500 height=650 style=border:none;overflow:hidden allow=encrypted-media loading=lazy class=lazyload></iframe><p>Jika kamu paham maksud dari jokes di atas, maka bagus.. saya tidak perlu jelaskan
+lagi.</p><p>Tapi kalau belum paham, berikut ini penjelasannya:</p><p>Tag yang pertama dibuat, harus ditutup terakhir. Bukan ditutup pertama.</p><p>Contoh:</p><div class="not-prose rounded-lg overflow-auto dark:outline dark:outline-1 dark:outline-slate-600"><div class=codeblock--content><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:2;-o-tab-size:2;tab-size:2><code class=language-html data-lang=html><span style=display:flex><span>&lt;<span style=color:#ff79c6>i</span>&gt;&lt;<span style=color:#ff79c6>b</span>&gt;&lt;<span style=color:#ff79c6>u</span>&gt;memasak&lt;/<span style=color:#ff79c6>u</span>&gt;&lt;/<span style=color:#ff79c6>b</span>&gt;&lt;/<span style=color:#ff79c6>i</span>&gt;</span></span></code></pre></div></div></div><p>Tag <code>&lt;i></code> ditutup terakhir, karena ia yang ditulis pertama. Lalu tag <code>&lt;/u></code>
+ditutup pertama kali karena ia berada di dalam tag <code>&lt;b></code> dan <code>&lt;i></code>.</p><style>#adop_flyingcarpet{height:70vh!important}#adop_flyingcarpet div{display:flex;justify-content:center;background-color:teal}#adop_flyingcarpet div div{left:auto!important;top:50%!important;transform:translateY(-50%);margin-left:0!important;box-shadow:0 8px 16px #003040}</style><div id=adop_flyingcarpet class="empty:h-96 rounded-xl empty-ads my-8"></div><h2 id=apa-itu-elemen>Apa itu Elemen?</h2><p>Elemen dalam HTML adalah sebuah komponen yang menyusun dokumen HTML.
+Elemen kadang juga disebut sebagai <em>node</em>, karena ia merupakan salah satu
+jenis <em>node</em> yang menyusun dokumen HTML dalam diagram HTML tree.</p><figure class="figure mb-3 img-thumbnail rounded-0"><img class='lazyload figure-img img-fluid mb-0' data-src="https://www.petanikode.com/img/js/dom/pohon-html.gif" src="https://www.petanikode.com/img/js/dom/pohon-html.gif" alt='HTML Tree (sumber: w3schools.com)' loading=lazy><figcaption class="figure-caption text-center my-2">HTML Tree (sumber: w3schools.com)</figcaption></figure><p>Pada diagram tersebut, terdapat tiga macam <em>node</em>.. yakni: <strong>Node elemen</strong>,
+<strong>Node atribut</strong>, dan <strong>Node teks</strong>.</p><p>Elemen dibentuk dari <strong>tag pembuka</strong>, <strong>isi tag</strong>, dan <strong>tag penutup</strong>.
+Kadang juga ditambahkan beberapa atribut.</p><p>Contoh:</p><p><figure class="not-prose mb-4"><img class='lazyload cursor-zoom-in max-w-full h-auto' src="https://www.petanikode.com/img/html/tag/element.png" data-src="https://www.petanikode.com/img/html/tag/element.png" alt="Elemen di HTML" title x-data={} @click="$dispatch('lightbox-open', {type: 'img', src: '/img/html/tag/element.png'})" loading=lazy decoding=async></figure></p><p>Pada contoh di atas, terdapat satu elemen <code>&lt;p></code> dengan atribut <code>align="center"</code>
+dan memiliki isi berupa teks, yakni <code>Hello World!</code>.</p><p>Elemen tidak selalu berisi teks, kadang ia juga akan berisi elemen lain.
+Ini biasanya kita sebut dengan <em>nested element</em> atau elemen di dalam elemen.</p><p>Bila digambarkan dalam bentuk kotak persegi, maka akan terlihat seperti ini:</p><p><figure class="not-prose mb-4"><img class='lazyload cursor-zoom-in max-w-full h-auto' src="https://www.petanikode.com/img/html/tag/element-html.png" data-src="https://www.petanikode.com/img/html/tag/element-html.png" alt="Elemen pada HTML" title x-data={} @click="$dispatch('lightbox-open', {type: 'img', src: '/img/html/tag/element-html.png'})" loading=lazy decoding=async></figure></p><p>Elemen HTML ada banyak jenisnya. Ada elemen khusus untuk teks,
+ada elemen untuk multimedia, script, tabel, metadata, dll. Nanti kita akan
+pelajari ini secara bertahap. Semua jenis elemen HTML bisa kamu baca di sini:
+<a class="font-medium hover:text-teal-600 active:text-teal-500 dark:hover:text-teal-400 dark:active:text-teal-300" href=https://developer.mozilla.org/en-US/docs/Web/HTML/Element target=_blank rel="nofollow noopener noreferrer">HTML elements reference</a>.</p><p>Beberapa elemen HTML kadang ditambahkan atribut sebagai pelengkap.</p><h2 id=apa-itu-atribut>Apa itu Atribut?</h2><p>Atribut adalah kata kunci khusus yang berada di dalam tag pembuka.
+Atribut juga disebut sebagai <em>modifier</em> yang akan menentukan perilaku
+dari elemen.</p><p><figure class="not-prose mb-4"><img class='lazyload cursor-zoom-in max-w-full h-auto' src="https://www.petanikode.com/img/html/tag/atribut.png" data-src="https://www.petanikode.com/img/html/tag/atribut.png" alt="Atribut dalam HTML" title x-data={} @click="$dispatch('lightbox-open', {type: 'img', src: '/img/html/tag/atribut.png'})" loading=lazy decoding=async></figure></p><p>Atribut dapat ditambahkan pada elemen manapun. Ada juga elemen yang mewajibkan menggunakan atribut seperti elemen <code>&lt;a></code>, <code>&lt;img></code>, <code>&lt;video></code>, dll.</p><p>Contoh:</p><div class="not-prose rounded-lg overflow-auto dark:outline dark:outline-1 dark:outline-slate-600"><div class=codeblock--content><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:2;-o-tab-size:2;tab-size:2><code class=language-html data-lang=html><span style=display:flex><span>&lt;<span style=color:#ff79c6>a</span> <span style=color:#50fa7b>href</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;https://petanikode.com&#34;</span>&gt;Petani Kode.com&lt;/<span style=color:#ff79c6>a</span>&gt;</span></span></code></pre></div></div></div><p>Tag <code>&lt;a></code> adalah tag untuk membuat link. Tag ini mewajibkan menambahkan atribut
+<code>href</code> untuk menyatakan halaman tujuan dari link.</p><p>Jumlah atribut pada elemen bisa lebih dari satu.</p><p>Contoh:</p><div class="not-prose rounded-lg overflow-auto dark:outline dark:outline-1 dark:outline-slate-600"><div class=codeblock--content><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:2;-o-tab-size:2;tab-size:2><code class=language-html data-lang=html><span style=display:flex><span>&lt;<span style=color:#ff79c6>img</span> <span style=color:#50fa7b>src</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;gambar.jpg&#34;</span> <span style=color:#50fa7b>width</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;100&#34;</span> <span style=color:#50fa7b>height</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;100&#34;</span> /&gt;</span></span></code></pre></div></div></div><p>Atribut <code>src</code> adalah atribut khusus untuk tag <code>&lt;img></code> yang fungsinya untuk
+menentukan gambar yang akan ditampilkan. Lalu atribut <code>width</code> dan <code>height</code>
+adalah atribut yang mengatur ukurannya.</p><h3 id=jenis-jenis-atribut-html>Jenis-jenis Atribut HTML</h3><p>Tiap-tiap elemen kadang memiliki atribut khusus yang hanya bisa digunakan
+pada elemen tersebut. Ada juga atribut yang bersifat global dan bisa ditambahkan ke semua elemen.</p><p>Berikut ini jenis-jenis atribut yang harus diketahui:</p><h4 id=1-atribut-global>1. Atribut Global</h4><p>Atribut Global adalah atribut yang bisa ditambahkan pada semua elemen HTML.</p><p>Berikut ini daftar atribut global dan fungsinya:</p><table><thead><tr><th>Nama Atribut</th><th>Deskripsi atau fungsi</th></tr></thead><tbody><tr><td><code>accesskey</code></td><td>Menentukan tombol <em>shortcut</em> untuk mengaktifkan atau fokus pada elemen</td></tr><tr><td><code>class</code></td><td>Menentukan <em>class CSS</em> yang akan digunakan</td></tr><tr><td><code>contenteditable</code></td><td>Menentukan isi elemen bisa diedit atau tidak</td></tr><tr><td><code>data-*</code></td><td>Digunakan untuk menyimpan data</td></tr><tr><td><code>dir</code></td><td>Menentukan arah teks dari elemen (kiri ke kanan atau sebaliknya)</td></tr><tr><td><code>draggable</code></td><td>Menentukan apakah elemen bisa di <em>drag</em> atau tidak</td></tr><tr><td><code>hidden</code></td><td>untuk menyembunyikan elemen</td></tr><tr><td><code>id</code></td><td>Menentukan id unik untuk elemen</td></tr><tr><td><code>lang</code></td><td>Menentukan bahasa yang digunakan untuk isi elemen</td></tr><tr><td><code>spellcheck</code></td><td>Menentukan apakah isi elemen harus dilakukan pengejaan <em>grammar</em> atau tudak</td></tr><tr><td><code>style</code></td><td>Menentukan <em>inline CSS</em> untuk elemen</td></tr><tr><td><code>tabindex</code></td><td>Menentukan urutan atau indeks tab dari elemen (saat tombol tab ditekan)</td></tr><tr><td><code>title</code></td><td>Menentukan informasi tambahan tentang elemen</td></tr><tr><td><code>translate</code></td><td>Menentukan apakah konten dari elemen bisa diterjemahkan atau tidak</td></tr></tbody></table><h4 id=2-atribut-event>2. Atribut Event</h4><p>Atribut event adalah atribut yang digunakan untuk menentukan aksi yang akan
+dilakukan saat terjadi sesuatu pada elemen. Atribut ini nanti akan banyak
+digunakan pada
+<a class="font-medium hover:text-teal-600 active:text-teal-500 dark:hover:text-teal-400 dark:active:text-teal-300" href=https://www.petanikode.com/tutorial/javascript/ target="_blank">pemrograman Javascript</a>.</p><p>Berikut ini daftar atribut event saat terjadi sesuatu pada Jendela browser:</p><table><thead><tr><th>Nama atribut</th><th>Nilai</th><th>Fungsi: Menjalankan script</th></tr></thead><tbody><tr><td><code>onafterprint</code></td><td>kode javascript</td><td>setelah dokumen dicetak</td></tr><tr><td><code>onbeforeprint</code></td><td>kode javascript</td><td>sebelum dokumen dicetak</td></tr><tr><td><code>onbeforeunload</code></td><td>kode javascript</td><td>sebelum saat dokumen tidak ter-load</td></tr><tr><td><code>onerror</code></td><td>kode javascript</td><td>saat terjadi error</td></tr><tr><td><code>onhashchange</code></td><td>kode javascript</td><td>saat terjadi perubahan pada bagian <em>anchor</em> di URL</td></tr><tr><td><code>onload</code></td><td>kode javascript</td><td>setelah <em>loading</em> selesai</td></tr><tr><td><code>onmessage</code></td><td>kode javascript</td><td>saat ada pesan</td></tr><tr><td><code>onoffline</code></td><td>kode javascript</td><td>saat tiba-tiba offline</td></tr><tr><td><code>ononline</code></td><td>kode javascript</td><td>saat tiba-tiba online</td></tr><tr><td><code>onpagehide</code></td><td>kode javascript</td><td>saat user tidak sedang membuka halaman web</td></tr><tr><td><code>onpageshow</code></td><td>kode javascript</td><td>saat user membuka kembali halaman web</td></tr><tr><td><code>onpopstate</code></td><td>kode javascript</td><td>saat history browser berubah</td></tr><tr><td><code>onresize</code></td><td>kode javascript</td><td>saat ukuran jendela browser berubah</td></tr><tr><td><code>onstorage</code></td><td>kode javascript</td><td>saat area penyimpanan (Web Storage) di-update</td></tr><tr><td><code>onunload</code></td><td>kode javascript</td><td>saat web browser ditutup</td></tr></tbody></table><p>Selain atribut tersebut, masih banyak lagi atribut event yang lainnya.
+Semuanya bisa kamu lihat di:
+<a class="font-medium hover:text-teal-600 active:text-teal-500 dark:hover:text-teal-400 dark:active:text-teal-300" href=https://www.w3schools.com/tags/ref_eventattributes.asp target=_blank rel="nofollow noopener noreferrer">HTML Event Attributes</a>.</p><h4 id=3-atribut-khusus>3. Atribut Khusus</h4><p>Atribut khusus adalah atribut yang hanya bisa dipakai pada elemen tertentu
+dan kadang atribut ini tidak bisa digunakan pada elemen yang lain.</p><p>Contoh:</p><table><thead><tr><th>Nama atribut</th><th>Bisa dipakai di tag</th></tr></thead><tbody><tr><td><code>src</code></td><td><code>&lt;audio></code>, <code>&lt;embed></code>, <code>&lt;iframe></code>, <code>&lt;img></code>, dll</td></tr><tr><td><code>href</code></td><td><code>&lt;a></code>, <code>&lt;link></code></td></tr><tr><td><code>action</code></td><td><code>&lt;form></code></td></tr><tr><td><code>autoplay</code></td><td><code>&lt;audio></code>, <code>&lt;video></code></td></tr></tbody></table><h3 id=cara-menulis-atribut-yang-benar>Cara Menulis Atribut yang Benar!</h3><p>Penulisan atribut sebenarnya gampang.. kita hanya perlu menambahkannya pada
+tag pembuka dengan format seperti ini:</p><div class="not-prose rounded-lg overflow-auto dark:outline dark:outline-1 dark:outline-slate-600"><div class=codeblock--content><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:2;-o-tab-size:2;tab-size:2><code class=language-html data-lang=html><span style=display:flex><span>bana-atribut=&#34;nilai&#34;</span></span></code></pre></div></div></div><p>Namun, ada beberapa hal yang perlu diperhatikan agar penulisannya benar dan valid:</p><h4 id=1-gunakan-huruf-kecil>1. Gunakan Huruf Kecil</h4><p>Menulis atribut dengan huruf besar sah-sah saja, dan bahkan valid menurut
+validator W3C.</p><p>Tapi saya sarankan menggunakan huruf kecil saja. Karena lebih umum digunakan
+dan juga mudah terbaca.</p><p>Contoh: (bagus)</p><div class="not-prose rounded-lg overflow-auto dark:outline dark:outline-1 dark:outline-slate-600"><div class=codeblock--content><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:2;-o-tab-size:2;tab-size:2><code class=language-html data-lang=html><span style=display:flex><span>&lt;<span style=color:#ff79c6>p</span> <span style=color:#50fa7b>align</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;center&#34;</span>&gt;Belajar HTML di Petani Kode&lt;/<span style=color:#ff79c6>p</span>&gt;</span></span></code></pre></div></div></div><p>Contoh: (kurang bagus)</p><div class="not-prose rounded-lg overflow-auto dark:outline dark:outline-1 dark:outline-slate-600"><div class=codeblock--content><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:2;-o-tab-size:2;tab-size:2><code class=language-html data-lang=html><span style=display:flex><span>&lt;<span style=color:#ff79c6>p</span> <span style=color:#50fa7b>ALIGN</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;CENTER&#34;</span>&gt;Belajar HTML di Petani Kode&lt;/<span style=color:#ff79c6>p</span>&gt;</span></span></code></pre></div></div></div><h4 id=2-gunakan-tanda-petik>2. Gunakan Tanda Petik</h4><p>Gunakan tanda petik untuk mengisi nilai atribut yang mengandung teks.</p><p>Mengapa?</p><p>Karena jika terdapat lebih dari satu kata, ia akan menciptakan spasi dan
+akan dianggap sebagai atribut baru.</p><p>Contoh: (bagus)</p><div class="not-prose rounded-lg overflow-auto dark:outline dark:outline-1 dark:outline-slate-600"><div class=codeblock--content><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:2;-o-tab-size:2;tab-size:2><code class=language-html data-lang=html><span style=display:flex><span>&lt;<span style=color:#ff79c6>h1</span> <span style=color:#50fa7b>title</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;tutorial HTML untuk pemula&#34;</span>&gt;Belajar HTML&lt;/<span style=color:#ff79c6>h1</span>&gt;</span></span></code></pre></div></div></div><p>Contoh: (buruk)</p><div class="not-prose rounded-lg overflow-auto dark:outline dark:outline-1 dark:outline-slate-600"><div class=codeblock--content><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:2;-o-tab-size:2;tab-size:2><code class=language-html data-lang=html><span style=display:flex><span>&lt;<span style=color:#ff79c6>h1</span> <span style=color:#50fa7b>title</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>tutorial</span> <span style=color:#50fa7b>HTML</span> <span style=color:#50fa7b>untuk</span> <span style=color:#50fa7b>pemula</span>&gt;Belajar HTML&lt;/<span style=color:#ff79c6>h1</span>&gt;</span></span></code></pre></div></div></div><p>Tanda petik yang digunakan, boleh petik ganda (<code>"</code>) dan juga petik tunggal (<code>'</code>).</p><p>Nah untuk nilai angka, boleh pakai tanda petik dan juga boleh tidak.</p><p>Contoh:</p><div class="not-prose rounded-lg overflow-auto dark:outline dark:outline-1 dark:outline-slate-600"><div class=codeblock--content><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:2;-o-tab-size:2;tab-size:2><code class=language-html data-lang=html><span style=display:flex><span>&lt;<span style=color:#ff79c6>img</span> <span style=color:#50fa7b>src</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;gambar.jpg&#34;</span> <span style=color:#50fa7b>width</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>120</span> <span style=color:#50fa7b>height</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>120</span> /&gt;</span></span></code></pre></div></div></div><p>Lalu, untuk atribut yang bernilai boolean (<code>true</code> dan <code>false</code>)..
+nilainya boleh ditulis dan boleh tidak.</p><p>Contoh:</p><div class="not-prose rounded-lg overflow-auto dark:outline dark:outline-1 dark:outline-slate-600"><div class=codeblock--content><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:2;-o-tab-size:2;tab-size:2><code class=language-html data-lang=html><span style=display:flex><span>&lt;<span style=color:#ff79c6>input</span> <span style=color:#50fa7b>type</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;text&#34;</span> <span style=color:#50fa7b>required</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;true&#34;</span> /&gt;
+</span></span><span style=display:flex><span>&lt;<span style=color:#ff79c6>input</span> <span style=color:#50fa7b>type</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;text&#34;</span> <span style=color:#50fa7b>required</span> /&gt;</span></span></code></pre></div></div></div><h4 id=3-penggunaan-spasi>3. Penggunaan Spasi</h4><p>Jika ada atribut yang memiliki lebih dari satu nama, maka ia ditulis dengan
+tanda min (<code>-</code>), bukan spasi.</p><p>Contoh:</p><div class="not-prose rounded-lg overflow-auto dark:outline dark:outline-1 dark:outline-slate-600"><div class=codeblock--content><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:2;-o-tab-size:2;tab-size:2><code class=language-html data-lang=html><span style=display:flex><span>&lt;<span style=color:#ff79c6>img</span> <span style=color:#50fa7b>data-src</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;gambar.jpg&#34;</span> /&gt;</span></span></code></pre></div></div></div><p>Lalu, spasi juga digunakan untuk memisahkan dua atau lebih atribut.</p><p>Contoh:</p><div class="not-prose rounded-lg overflow-auto dark:outline dark:outline-1 dark:outline-slate-600"><div class=codeblock--content><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:2;-o-tab-size:2;tab-size:2><code class=language-html data-lang=html><span style=display:flex><span>&lt;<span style=color:#ff79c6>img</span> <span style=color:#50fa7b>class</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;lazyload&#34;</span> <span style=color:#50fa7b>data-src</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;gambar.jpg&#34;</span> <span style=color:#50fa7b>src</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;placeholder.jpg&#34;</span> /&gt;</span></span></code></pre></div></div></div><p>Bisa juga ditulis seperti ini:</p><div class="not-prose rounded-lg overflow-auto dark:outline dark:outline-1 dark:outline-slate-600"><div class=codeblock--content><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:2;-o-tab-size:2;tab-size:2><code class=language-html data-lang=html><span style=display:flex><span>&lt;<span style=color:#ff79c6>img</span> <span style=color:#50fa7b>class</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;lazyload&#34;</span> 
+</span></span><span style=display:flex><span>    <span style=color:#50fa7b>data-src</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;gambar.jpg&#34;</span> 
+</span></span><span style=display:flex><span>    <span style=color:#50fa7b>src</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;placeholder.jpg&#34;</span> /&gt;</span></span></code></pre></div></div></div><h2 id=apa-selanjutnya>Apa Selanjutnya?</h2><p>Kita baru saja belajar tentang Tag, Atribut, dan Elemen dalam HTML. Saya kira
+kamu sudah dapat membedakan ketiga hal ini.</p><p>Elemen adalah komponen yang menyusun dokumen HTML. Sedangkan Tag adalah penanda
+untuk memulai dan mengakhiri elemen. Lalu atribut adalah <em>modifier</em> untuk
+menentukan perilaku elemen.</p><p>Nah, selanjutnya kita akan berkenalan dengan elemen-elemen dasar di HTML
+seperti paragraf, heading, list, tabel, link, form, dan lain-lain.</p><p>Karena itu, silakan lanjutkan pelajari tentang:</p><ul><li><a class="font-medium hover:text-teal-600 active:text-teal-500 dark:hover:text-teal-400 dark:active:text-teal-300" href="materi-3.html">Belajar HTML #03: Membuat Paragraf pada HTML</a></li><li><a class="font-medium hover:text-teal-600 active:text-teal-500 dark:hover:text-teal-400 dark:active:text-teal-300" href="materi-4.html">Belajar HTML #04: Membuat Heading pada HTML</a></li><li><a class="font-medium hover:text-teal-600 active:text-teal-500 dark:hover:text-teal-400 dark:active:text-teal-300" href="materi-5.html">Belajar HTML #05: Membuat Komentar pada HTML</a></li><li><a class="font-medium hover:text-teal-600 active:text-teal-500 dark:hover:text-teal-400 dark:active:text-teal-300" href=https://www.petanikode.com/html-text-formatting target="_blank">Belajar HTML #06: Text Formatting pada HTML</a></li><li><a class="font-medium hover:text-teal-600 active:text-teal-500 dark:hover:text-teal-400 dark:active:text-teal-300" href="materi-7.html">Belajar HTML #07: Membuat link di HTML</a></li></ul>
+            </article>
+                </div>
+            </div>
+            <div class="col-lg-4 order-lg-1">
+                <div class="sidebar-container sticky-top" style="top: 80px; max-height: calc(100vh - 100px); overflow-y: auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">
+                    <!-- DAFTAR ISI TUTORIAL -->
+            <div class="tutorial-list-container" id="daftar-isi">
+                <div class="tutorial-list-title">
+                    <i class="bi bi-book"></i> Daftar isi tutorial
+                </div>
+                
+                <a href="../index.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i> Belajar HTML #01: Pengenalan Dasar HTML untuk Pemula
+                </a>
+                <a href="materi-2.html" class="tutorial-item active">
+                    <i class="bi bi-check-circle-fill"></i> Belajar HTML #02: Mengenal Tag, Elemen, dan Atribut dalam HTML
+                </a>
+                <a href="materi-3.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i> Belajar HTML #03: Membuat Paragraf di HTML
+                </a>
+                <a href="materi-4.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i> Belajar HTML #04: Membuat Heading di HTML
+                </a>
+                <a href="materi-5.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i> Belajar HTML #05: Cara Membuat Komentar
+                </a>
+                <a href="materi-6.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i> Belajar HTML #06: Text Formatting di HTML
+                </a>
+                <a href="materi-7.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i> Belajar HTML #07: Membuat Link pada HTML
+                </a>
+                <a href="materi-8.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i> Belajar HTML #08: Menampilkan Gambar di HTML
+                </a>
+                <a href="materi-9.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i> Belajar HTML #09: Membuat List pada HTML
+                </a>
+                <a href="materi-10.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i> Belajar HTML #10: Membuat Tabel pada HTML
+                </a>
+                <a href="materi-11.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i> Belajar HTML #11: Membuat Form pada HTML
+                </a>
+                <a href="materi-12.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i> Belajar HTML #12: Mengenal Elemen Semantik pada HTML
+                </a>
+                <a href="materi-13.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i> Belajar HTML #13: Menampilkan Video pada HTML
+                </a>
+                <a href="materi-14.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i> Belajar HTML #14: Menambahkan Audio pada HTML
+                </a>
+                <a href="materi-15.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i> Belajar HTML #15: Membuat Project Web Pribadi dengan HTML
+                </a>
+                <a href="materi-16.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i> Belajar HTML #16: Cara Hosting HTML di Netlify
+                </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
