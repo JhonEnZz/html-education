@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1200">
+        <title>Belajar HTML #13: Menampilkan Video pada HTML</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body { 
+            min-width: 1200px !important; 
+            font-family: 'Inter', sans-serif; 
+            background-color: #f8f9fa; 
+            color: #333;
+            line-height: 1.7;
+        }
+        
+        .navbar {
+            background-color: #fff;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            padding: 15px 0;
+        }
+        .navbar-brand {
+            font-weight: 700;
+            color: #198754 !important;
+            font-size: 1.5rem;
+        }
+        .nav-link {
+            color: #555;
+            font-weight: 500;
+        }
+        .nav-link:hover {
+            color: #198754;
+        }
+
+        .main-container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        h1 { font-size: 2.2rem; font-weight: 700; color: #212529; line-height: 1.3; margin-bottom: 15px; }
+        h2 { font-size: 1.5rem; font-weight: 700; color: #212529; margin-top: 35px; margin-bottom: 15px; }
+        h3 { font-size: 1.25rem; font-weight: 600; color: #212529; margin-top: 25px; margin-bottom: 10px; }
+        p { margin-bottom: 1.2rem; }
+        a.text-link { color: #198754; text-decoration: none; }
+        a.text-link:hover { text-decoration: underline; }
+        
+        img { max-width: 100%; height: auto; border-radius: 5px; margin: 15px 0; }
+        iframe { max-width: 100%; }
+        svg { max-width: 20px; max-height: 20px; } /* Prevent huge SVGs */
+        
+        .meta-info { color: #6c757d; font-size: 0.9rem; margin-bottom: 30px; }
+
+        code { 
+            background-color: #f1f3f5; 
+            padding: 2px 6px; 
+            border-radius: 4px; 
+            color: #d63384; 
+            font-family: Consolas, monospace; 
+            font-size: 0.9em;
+        }
+        pre { 
+            background-color: #212529; 
+            padding: 20px; 
+            border-radius: 6px; 
+            overflow-x: auto; 
+            color: #f8f9fa; 
+            font-family: Consolas, monospace;
+            margin-bottom: 20px;
+        }
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        blockquote {
+            border-left: 4px solid #198754;
+            padding-left: 20px;
+            margin-left: 0;
+            color: #555;
+            font-style: italic;
+            background: #f8f9fa;
+            padding: 15px 20px;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .tutorial-list-container {
+            margin-top: 0px;
+            margin-bottom: 30px;
+        }
+        .tutorial-list-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .tutorial-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+        
+        .tutorial-item.active {
+            background-color: #14a38b;
+            color: #fff;
+            font-weight: 500;
+        }
+        .tutorial-item.active i { color: #fff; }
+        
+        .tutorial-item.inactive {
+            background-color: #f1f5f9;
+            color: #334155;
+        }
+        .tutorial-item.inactive:hover { background-color: #e2e8f0; }
+        .tutorial-item i { margin-right: 12px; font-size: 1.1rem; }
+        .tutorial-item.inactive i { color: #64748b; }
+        
+        .empty-ads { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">
+                <i class="bi bi-braces"></i> WebEdu
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto gap-3">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#daftar-isi">Materi</a></li>
+                    </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <div class="row">
+            <div class="col-lg-8 mb-4 order-lg-2">
+                <div class="main-container" style="margin: 0; max-width: 100%;">
+                    <header class="mb-4">
+                <h1>Belajar HTML #13: Menampilkan Video pada HTML</h1>
+                <div class="meta-info" style="line-height: 1.8; color: #64748b; margin-bottom: 25px;">
+                    <i class="bi bi-building me-1"></i> Universitas Siber Asia &nbsp;&bull;&nbsp; 
+                    <i class="bi bi-book me-1"></i> Pemrograman Web
+                </div>
+            </header>
+
+            <article>
+<p><figure class="not-prose mb-4"><img class='lazyload cursor-zoom-in max-w-full h-auto' src="https://placehold.co/800x400/198754/FFFFFF.png?text=Belajar%20HTML%20%2313%5CnMenampilkan%20Video" data-src="https://placehold.co/800x400/198754/FFFFFF.png?text=Belajar%20HTML%20%2313%5CnMenampilkan%20Video" alt="Cara Menambahkan Video pada Web" title x-data={} @click="$dispatch('lightbox-open', {type: 'img', src: '/img/cover/html-video.png'})" loading=lazy decoding=async></figure></p><p>Pada tutorial sebelumnya, kita sudah belajar cara
+<a class="font-medium hover:text-teal-600 active:text-teal-500 dark:hover:text-teal-400 dark:active:text-teal-300" href="materi-8.html">menambahkan gambar di HTML</a>. Namun, ini belumlah cukup..
+karena sekarang konten di web tidak hanya dalam bentuk teks dan gambar saja.</p><p>Konten lainnya yang bisa ditambahkan di HTML adalah audio dan juga video.</p><p>Nah, pada tutorial ini.. kita akan belajar cara menambahkan video di HTML.</p><p>Mari kita mulai&mldr;</p><div class="empty-ads h-fit mix-h-[90px] max-w-full" id=div-gpt-ad-multibanner1></div><h2 id=cara-menambahkan-video-di-html>Cara Menambahkan Video di HTML</h2><p>Kita membutuhkan sebuah media player untuk menampilkan video di HTML.</p><p>Dulu..</p><p>Sebelum ada HTML 5, media player di HTML dibuat dengan program
+eksternal seperti adobe flash.</p><p>Namun, kini sudah tidak dipakai lagi.</p><p><figure class="not-prose mb-4"><img class='lazyload cursor-zoom-in max-w-full h-auto' src="https://www.petanikode.com/img/html-video/flash-html.jpg" data-src="https://www.petanikode.com/img/html-video/flash-html.jpg" alt="Comic Adobe Flash dan HTML 5" title x-data={} @click="$dispatch('lightbox-open', {type: 'img', src: '/img/html-video/flash-html.jpg'})" loading=lazy decoding=async></figure></p><p>HTML sekarang punya tag baru untuk membuat media player, yakni tag <code>&lt;video></code>.</p><p><figure class="not-prose mb-4"><img class='lazyload cursor-zoom-in max-w-full h-auto' src="https://www.petanikode.com/img/html-video/tag-video.png" data-src="https://www.petanikode.com/img/html-video/tag-video.png" alt="Format dasar tag Video" title x-data={} @click="$dispatch('lightbox-open', {type: 'img', src: '/img/html-video/tag-video.png'})" loading=lazy decoding=async></figure></p><p>Jika tag video di buka pada browser yang tidak mendukungnya, maka teks <code>browser tidak mendukung tag video</code> akan ditampilkan.</p><p>Tapi, kalau mendukung.. videonya yang akan ditampilkan.</p><p>Contoh:</p><div class="not-prose rounded-lg overflow-auto dark:outline dark:outline-1 dark:outline-slate-600"><div class=codeblock--content><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:2;-o-tab-size:2;tab-size:2;display:grid><code class=language-html data-lang=html><span style=display:flex><span><span style=color:#ff79c6>&lt;!DOCTYPE html&gt;</span>
+</span></span><span style=display:flex><span>&lt;<span style=color:#ff79c6>html</span> <span style=color:#50fa7b>lang</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;en&#34;</span>&gt;
+</span></span><span style=display:flex><span>&lt;<span style=color:#ff79c6>head</span>&gt;
+</span></span><span style=display:flex><span>  &lt;<span style=color:#ff79c6>meta</span> <span style=color:#50fa7b>charset</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;UTF-8&#34;</span>&gt;
+</span></span><span style=display:flex><span>  &lt;<span style=color:#ff79c6>title</span>&gt;Contoh Video di HTML&lt;/<span style=color:#ff79c6>title</span>&gt;
+</span></span><span style=display:flex><span>&lt;/<span style=color:#ff79c6>head</span>&gt;
+</span></span><span style=display:flex><span>&lt;<span style=color:#ff79c6>body</span>&gt;
+</span></span><span style=display:flex><span>  &lt;<span style=color:#ff79c6>h1</span>&gt;Contoh Video di HTML&lt;/<span style=color:#ff79c6>h1</span>&gt;
+</span></span><span style=display:flex;background-color:#3d3f4a><span>  &lt;<span style=color:#ff79c6>video</span> <span style=color:#50fa7b>controls</span>&gt;
+</span></span><span style=display:flex;background-color:#3d3f4a><span>    &lt;<span style=color:#ff79c6>source</span> <span style=color:#50fa7b>src</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;cat-herd.webm&#34;</span> <span style=color:#50fa7b>type</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;video/webm&#34;</span> /&gt;
+</span></span><span style=display:flex;background-color:#3d3f4a><span>    Browsermu tidak mendukung tag ini, upgrade donk!
+</span></span><span style=display:flex;background-color:#3d3f4a><span>  &lt;/<span style=color:#ff79c6>video</span>&gt;
+</span></span><span style=display:flex><span>&lt;/<span style=color:#ff79c6>body</span>&gt;
+</span></span><span style=display:flex><span>&lt;/<span style=color:#ff79c6>html</span>&gt;</span></span></code></pre></div></div></div><div class=footnotes role=doc-endnotes><hr><ol><li id=fn:1><p><a class="font-medium hover:text-teal-600 active:text-teal-500 dark:hover:text-teal-400 dark:active:text-teal-300" href=https://www.w3schools.com/html/html5_video.asp target=_blank rel="nofollow noopener noreferrer">HTML Video</a>&#160;<a href=#fnref:1 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p></li><li id=fn:2><p><a class="font-medium hover:text-teal-600 active:text-teal-500 dark:hover:text-teal-400 dark:active:text-teal-300" href=https://web.dev/replace-gifs-with-videos/ target=_blank rel="nofollow noopener noreferrer">Replace animated GIFs with video for faster page loads</a>&#160;<a href=#fnref:2 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p></li></ol></div>
+            
+                <h2 id="contoh-video">Contoh Hasil Render Video</h2>
+                <p>Berikut adalah hasil nyata dari tag video di atas:</p>
+                <div class="text-center mb-4">
+                    <video width="100%" max-width="600px" controls class="rounded shadow-sm border">
+                        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                        Browser Anda tidak mendukung tag video.
+                    </video>
+                </div>
+            </article>
+                </div>
+            </div>
+            <div class="col-lg-4 order-lg-1">
+                <div class="sidebar-container sticky-top" style="top: 80px; max-height: calc(100vh - 100px); overflow-y: auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">
+                    <!-- DAFTAR ISI TUTORIAL -->
+            <div class="tutorial-list-container" id="daftar-isi">
+                <div class="tutorial-list-title">
+                    <i class="bi bi-book"></i> Daftar isi tutorial
+                </div>
+                
+                <a href="../index.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i> Belajar HTML #01: Pengenalan Dasar HTML untuk Pemula
+                </a>
+                <a href="materi-2.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i> Belajar HTML #02: Mengenal Tag, Elemen, dan Atribut dalam HTML
+                </a>
+                <a href="materi-3.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i> Belajar HTML #03: Membuat Paragraf di HTML
+                </a>
+                <a href="materi-4.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i> Belajar HTML #04: Membuat Heading di HTML
+                </a>
+                <a href="materi-5.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i> Belajar HTML #05: Cara Membuat Komentar
+                </a>
+                <a href="materi-6.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i> Belajar HTML #06: Text Formatting di HTML
+                </a>
+                <a href="materi-7.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i> Belajar HTML #07: Membuat Link pada HTML
+                </a>
+                <a href="materi-8.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i> Belajar HTML #08: Menampilkan Gambar di HTML
+                </a>
+                <a href="materi-9.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i> Belajar HTML #09: Membuat List pada HTML
+                </a>
+                <a href="materi-10.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i> Belajar HTML #10: Membuat Tabel pada HTML
+                </a>
+                <a href="materi-11.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i> Belajar HTML #11: Membuat Form pada HTML
+                </a>
+                <a href="materi-12.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i> Belajar HTML #12: Mengenal Elemen Semantik pada HTML
+                </a>
+                <a href="materi-13.html" class="tutorial-item active">
+                    <i class="bi bi-check-circle-fill"></i> Belajar HTML #13: Menampilkan Video pada HTML
+                </a>
+                <a href="materi-14.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i> Belajar HTML #14: Menambahkan Audio pada HTML
+                </a>
+                <a href="materi-15.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i> Belajar HTML #15: Membuat Project Web Pribadi dengan HTML
+                </a>
+                <a href="materi-16.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i> Belajar HTML #16: Cara Hosting HTML di Netlify
+                </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

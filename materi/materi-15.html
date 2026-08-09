@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1200">
+        <title>Belajar HTML #15: Membuat Project Web Pribadi dengan HTML</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body { 
+            min-width: 1200px !important; 
+            font-family: 'Inter', sans-serif; 
+            background-color: #f8f9fa; 
+            color: #333;
+            line-height: 1.7;
+        }
+        
+        .navbar {
+            background-color: #fff;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            padding: 15px 0;
+        }
+        .navbar-brand {
+            font-weight: 700;
+            color: #198754 !important;
+            font-size: 1.5rem;
+        }
+        .nav-link {
+            color: #555;
+            font-weight: 500;
+        }
+        .nav-link:hover {
+            color: #198754;
+        }
+
+        .main-container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        h1 { font-size: 2.2rem; font-weight: 700; color: #212529; line-height: 1.3; margin-bottom: 15px; }
+        h2 { font-size: 1.5rem; font-weight: 700; color: #212529; margin-top: 35px; margin-bottom: 15px; }
+        h3 { font-size: 1.25rem; font-weight: 600; color: #212529; margin-top: 25px; margin-bottom: 10px; }
+        p { margin-bottom: 1.2rem; }
+        a.text-link { color: #198754; text-decoration: none; }
+        a.text-link:hover { text-decoration: underline; }
+        
+        img { max-width: 100%; height: auto; border-radius: 5px; margin: 15px 0; }
+        iframe { max-width: 100%; }
+        svg { max-width: 20px; max-height: 20px; } /* Prevent huge SVGs */
+        
+        .meta-info { color: #6c757d; font-size: 0.9rem; margin-bottom: 30px; }
+
+        code { 
+            background-color: #f1f3f5; 
+            padding: 2px 6px; 
+            border-radius: 4px; 
+            color: #d63384; 
+            font-family: Consolas, monospace; 
+            font-size: 0.9em;
+        }
+        pre { 
+            background-color: #212529; 
+            padding: 20px; 
+            border-radius: 6px; 
+            overflow-x: auto; 
+            color: #f8f9fa; 
+            font-family: Consolas, monospace;
+            margin-bottom: 20px;
+        }
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        blockquote {
+            border-left: 4px solid #198754;
+            padding-left: 20px;
+            margin-left: 0;
+            color: #555;
+            font-style: italic;
+            background: #f8f9fa;
+            padding: 15px 20px;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .tutorial-list-container {
+            margin-top: 0px;
+            margin-bottom: 30px;
+        }
+        .tutorial-list-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .tutorial-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+        
+        .tutorial-item.active {
+            background-color: #14a38b;
+            color: #fff;
+            font-weight: 500;
+        }
+        .tutorial-item.active i { color: #fff; }
+        
+        .tutorial-item.inactive {
+            background-color: #f1f5f9;
+            color: #334155;
+        }
+        .tutorial-item.inactive:hover { background-color: #e2e8f0; }
+        .tutorial-item i { margin-right: 12px; font-size: 1.1rem; }
+        .tutorial-item.inactive i { color: #64748b; }
+        
+        .empty-ads { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">
+                <i class="bi bi-braces"></i> WebEdu
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto gap-3">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#daftar-isi">Materi</a></li>
+                    </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <div class="row">
+            <div class="col-lg-8 mb-4 order-lg-2">
+                <div class="main-container" style="margin: 0; max-width: 100%;">
+                    <header class="mb-4">
+                <h1>Belajar HTML #15: Membuat Project Web Pribadi dengan HTML</h1>
+                <div class="meta-info" style="line-height: 1.8; color: #64748b; margin-bottom: 25px;">
+                    <i class="bi bi-building me-1"></i> Universitas Siber Asia &nbsp;&bull;&nbsp; 
+                    <i class="bi bi-book me-1"></i> Pemrograman Web
+                </div>
+            </header>
+
+            <article>
+<p><figure class="not-prose mb-4"><img class='lazyload cursor-zoom-in max-w-full h-auto' src="https://placehold.co/800x400/198754/FFFFFF.png?text=Belajar%20HTML%20%2315%5CnMembuat%20Project%20Web%20Pribadi%20dengan%20HTML" data-src="https://placehold.co/800x400/198754/FFFFFF.png?text=Belajar%20HTML%20%2315%5CnMembuat%20Project%20Web%20Pribadi%20dengan%20HTML" alt="Membuat Project Web Pribadi dengan HTML" title x-data={} @click="$dispatch('lightbox-open', {type: 'img', src: '/img/cover/html-project.png'})" loading=lazy decoding=async></figure></p><p>Kini tiba saatnya kamu melatih ilmu HTML yang sudah dipelajari.</p><p>Pada tutorial ini, kita akan mencoba membuat project web kecil-kecilan.
+Tujuannya untuk berlatih dan memahami bagaimana cara membuat web.</p><p>Baiklah..</p><p>Langsung saja kita mulai.</p><div class="empty-ads h-fit mix-h-[90px] max-w-full" id=div-gpt-ad-multibanner1></div><h2 id=step-1--membuat-desain-web>Step 1 &ndash; Membuat Desain Web</h2><p>Pembuatan web dimulai dengan desain. Kalau tidak ada desain, nanti kita akan
+kesulitan dan tidak akan tahu mau buat apa.</p><p>Biasanya desain web dikerjakan oleh desainer, setelah itu diserahkan ke
+programmer untuk diubah menjadi HTML.</p><p>Pada project ini, kita akan membuat tiga halaman web, yakni <em>home</em>, <em>contact</em>,
+dan <em>about</em>. Desain yang digunakan adalah desain dalam bentuk <em>wireframe</em> atau sketsa.</p><p>Berikut ini desain untuk tiap-tiap halaman:</p><h3 id=1-desain-halaman-home>1. Desain Halaman Home</h3><p><figure class="not-prose mb-4"><img class='lazyload cursor-zoom-in max-w-full h-auto' src="https://www.petanikode.com/img/html-project/desain-home.png" data-src="https://www.petanikode.com/img/html-project/desain-home.png" alt="Desain halaman home" title x-data={} @click="$dispatch('lightbox-open', {type: 'img', src: '/img/html-project/desain-home.png'})" loading=lazy decoding=async></figure></p><p>Halaman home adalah halaman utama yang akan dibuka pertama kali saat pengunjung
+membuka website. Halaman ini berisi menu, foto, teks, dan tabel.</p><h3 id=2-desain-halaman-contact>2. Desain Halaman Contact</h3><p><figure class="not-prose mb-4"><img class='lazyload cursor-zoom-in max-w-full h-auto' src="https://www.petanikode.com/img/html-project/desain-contact.png" data-src="https://www.petanikode.com/img/html-project/desain-contact.png" alt="Desain halaman home" title x-data={} @click="$dispatch('lightbox-open', {type: 'img', src: '/img/html-project/desain-contact.png'})" loading=lazy decoding=async></figure></p><p>Halaman contact adalah halaman yang berisi form untuk menghubungi pemilik website.</p><h3 id=3-desain-halaman-about>3. Desain Halaman About</h3><p><figure class="not-prose mb-4"><img class='lazyload cursor-zoom-in max-w-full h-auto' src="https://www.petanikode.com/img/html-project/desain-about.png" data-src="https://www.petanikode.com/img/html-project/desain-about.png" alt="Desain halaman home" title x-data={} @click="$dispatch('lightbox-open', {type: 'img', src: '/img/html-project/desain-about.png'})" loading=lazy decoding=async></figure></p><p>Halaman about adalah halaman yang berisi informasi lengkap tentang website.</p><h2 id=step-2---memulai-project-web>Step 2 &ndash; Memulai Project Web</h2><p>Silakan buat folder baru dengan nama <code>websiteku</code>.</p><p><video class="lazyload cursor-zoom-in" autoplay muted loop playsinline poster=/img/placeholder.svg x-data={} @click="$dispatch('lightbox-open', {type: 'video', src: '/img/html-project/new-folder.webm'})">
+</video></p><p>Setelah itu buat folder <code>image</code> dan <code>video</code> di dalam folder <code>websiteku</code>.
+Folder <code>image</code> akan kita gunakan untuk menyimpan gambar dan <code>video</code> untuk
+menyimpan video.</p><p>Sehingga nanti struktur folder kita akan menjadi seperti ini:</p><ul><li> <code>image</code><ul><li> <code>foto-profile.jpg</code></li></ul></li><li> <code>video</code><ul><li> <code>video-about.webm</code></li></ul></li><li> <code>cv-name.pdf</code></li><li> <code>index.html</code></li><li> <code>contact.html</code></li><li> <code>about.html</code></li><li> <code>favicon.ico</code></li></ul><p>File yang perlu kamu persiapkan di tahapan ini adalah <code>foto-profile.jpg</code>
+dan <code>video-about.webm</code>.</p><p>Berikutnya, kita akan mulai menulis kode. Silakan buka folder <code>websiteku</code>
+dengan Visual Studio Code.</p><p>Caranya:</p><p>Klik menu <strong>File</strong>, lalu pilih <strong>Open Folder</strong> dan carilah folder <code>websiteku</code>.</p><p><video class="lazyload cursor-zoom-in" autoplay muted loop playsinline poster=/img/placeholder.svg x-data={} @click="$dispatch('lightbox-open', {type: 'video', src: '/img/html-project/open-folder.webm'})">
+</video></p><p>Dengan begini, kita sudah siap untuk menulis kode.</p><p><figure class="not-prose mb-4"><img class='lazyload cursor-zoom-in max-w-full h-auto' src="https://www.petanikode.com/img/html-project/vscode-websiteku.webp" data-src="https://www.petanikode.com/img/html-project/vscode-websiteku.webp" alt="Open Folder di Visual Studio Code" title x-data={} @click="$dispatch('lightbox-open', {type: 'img', src: '/img/html-project/vscode-websiteku.webp'})" loading=lazy decoding=async></figure></p><h2 id=step-3--membuat-halaman-home>Step 3 &ndash; Membuat Halaman Home</h2><p>Silakan buat file baru bernama <code>index.html</code> di dalam folder websiteku.</p><p><video class="lazyload cursor-zoom-in" autoplay muted loop playsinline poster=/img/placeholder.svg x-data={} @click="$dispatch('lightbox-open', {type: 'video', src: '/img/html-project/create-index.webm'})">
+</video></p><p>Setelah itu, isi dengan kode berikut:</p><div class="not-prose rounded-lg overflow-auto dark:outline dark:outline-1 dark:outline-slate-600"><div class=codeblock--content><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:2;-o-tab-size:2;tab-size:2><code class=language-html data-lang=html><span style=display:flex><span><span style=color:#ff79c6>&lt;!DOCTYPE html&gt;</span>
+</span></span><span style=display:flex><span>&lt;<span style=color:#ff79c6>html</span> <span style=color:#50fa7b>lang</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;en&#34;</span>&gt;
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>&lt;<span style=color:#ff79c6>head</span>&gt;
+</span></span><span style=display:flex><span>    &lt;<span style=color:#ff79c6>meta</span> <span style=color:#50fa7b>charset</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;UTF-8&#34;</span>&gt;
+</span></span><span style=display:flex><span>    &lt;<span style=color:#ff79c6>meta</span> <span style=color:#50fa7b>name</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;viewport&#34;</span> <span style=color:#50fa7b>content</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;width=device-width, initial-scale=1.0&#34;</span>&gt;
+</span></span><span style=display:flex><span>    &lt;<span style=color:#ff79c6>title</span>&gt;Ahmad Muhardian Personal Website&lt;/<span style=color:#ff79c6>title</span>&gt;
+</span></span><span style=display:flex><span>&lt;/<span style=color:#ff79c6>head</span>&gt;
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>&lt;<span style=color:#ff79c6>body</span>&gt;
+</span></span><span style=display:flex><span>    &lt;<span style=color:#ff79c6>nav</span>&gt;
+</span></span><span style=display:flex><span>        &lt;<span style=color:#ff79c6>a</span> <span style=color:#50fa7b>href</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;index.html&#34;</span>&gt;Home&lt;/<span style=color:#ff79c6>a</span>&gt; |
+</span></span><span style=display:flex><span>        &lt;<span style=color:#ff79c6>a</span> <span style=color:#50fa7b>href</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;cv-dian.pdf&#34;</span>&gt;Download CV&lt;/<span style=color:#ff79c6>a</span>&gt; |
+</span></span><span style=display:flex><span>        &lt;<span style=color:#ff79c6>a</span> <span style=color:#50fa7b>href</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;contact.html&#34;</span>&gt;Contact&lt;/<span style=color:#ff79c6>a</span>&gt; |
+</span></span><span style=display:flex><span>        &lt;<span style=color:#ff79c6>a</span> <span style=color:#50fa7b>href</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;about.html&#34;</span>&gt;About me&lt;/<span style=color:#ff79c6>a</span>&gt;
+</span></span><span style=display:flex><span>    &lt;/<span style=color:#ff79c6>nav</span>&gt;
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>    &lt;<span style=color:#ff79c6>hr</span> /&gt;
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>    &lt;<span style=color:#ff79c6>header</span> <span style=color:#50fa7b>style</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;text-align: center;&#34;</span>&gt;
+</span></span><span style=display:flex><span>        &lt;<span style=color:#ff79c6>img</span> <span style=color:#50fa7b>src</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;image/foto-profile.jpg&#34;</span> <span style=color:#50fa7b>width</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;200&#34;</span> <span style=color:#50fa7b>height</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;200&#34;</span> <span style=color:#50fa7b>style</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;border-radius: 50%;&#34;</span>/&gt;
+</span></span><span style=display:flex><span>        &lt;<span style=color:#ff79c6>h1</span>&gt;Ahmad Muhardian&lt;/<span style=color:#ff79c6>h1</span>&gt;
+</span></span><span style=display:flex><span>        &lt;<span style=color:#ff79c6>p</span>&gt;(Web Developer)&lt;/<span style=color:#ff79c6>p</span>&gt;
+</span></span><span style=display:flex><span>    &lt;/<span style=color:#ff79c6>header</span>&gt;
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>    &lt;<span style=color:#ff79c6>hr</span> /&gt;
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>    &lt;<span style=color:#ff79c6>article</span> <span style=color:#50fa7b>style</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;text-align: center;&#34;</span>&gt;
+</span></span><span style=display:flex><span>        &lt;<span style=color:#ff79c6>h2</span>&gt;Overview&lt;/<span style=color:#ff79c6>h2</span>&gt;
+</span></span><span style=display:flex><span>        &lt;<span style=color:#ff79c6>p</span>&gt;
+</span></span><span style=display:flex><span>            Hi, saya adalah web developer yang berdomisili di Jakarta.
+</span></span><span style=display:flex><span>            Saat ini sedang belajar HTML di Petani Kode
+</span></span><span style=display:flex><span>        &lt;/<span style=color:#ff79c6>p</span>&gt;
+</span></span><span style=display:flex><span>    &lt;/<span style=color:#ff79c6>article</span>&gt;
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>    &lt;<span style=color:#ff79c6>div</span> <span style=color:#50fa7b>style</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;max-width: 600px; margin: 3em auto&#34;</span>&gt;
+</span></span><span style=display:flex><span>        &lt;<span style=color:#ff79c6>table</span> <span style=color:#50fa7b>border</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;1&#34;</span> <span style=color:#50fa7b>width</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;100%&#34;</span>&gt;
+</span></span><span style=display:flex><span>            &lt;<span style=color:#ff79c6>thead</span>&gt;
+</span></span><span style=display:flex><span>                &lt;<span style=color:#ff79c6>tr</span>&gt;
+</span></span><span style=display:flex><span>                    &lt;<span style=color:#ff79c6>th</span>&gt;Skill&lt;/<span style=color:#ff79c6>th</span>&gt;
+</span></span><span style=display:flex><span>                    &lt;<span style=color:#ff79c6>th</span>&gt;Pengalaman&lt;/<span style=color:#ff79c6>th</span>&gt;
+</span></span><span style=display:flex><span>                &lt;/<span style=color:#ff79c6>tr</span>&gt;
+</span></span><span style=display:flex><span>            &lt;/<span style=color:#ff79c6>thead</span>&gt;
+</span></span><span style=display:flex><span>            &lt;<span style=color:#ff79c6>tbody</span>&gt;
+</span></span><span style=display:flex><span>                &lt;<span style=color:#ff79c6>tr</span>&gt;
+</span></span><span style=display:flex><span>                    &lt;<span style=color:#ff79c6>td</span>&gt;
+</span></span><span style=display:flex><span>                        &lt;<span style=color:#ff79c6>ul</span>&gt;
+</span></span><span style=display:flex><span>                            &lt;<span style=color:#ff79c6>li</span>&gt;HTML (Expert)&lt;/<span style=color:#ff79c6>li</span>&gt;
+</span></span><span style=display:flex><span>                            &lt;<span style=color:#ff79c6>li</span>&gt;CSS (Beginner)&lt;/<span style=color:#ff79c6>li</span>&gt;
+</span></span><span style=display:flex><span>                            &lt;<span style=color:#ff79c6>li</span>&gt;Javascript (Beginner)&lt;/<span style=color:#ff79c6>li</span>&gt;
+</span></span><span style=display:flex><span>                        &lt;/<span style=color:#ff79c6>ul</span>&gt;
+</span></span><span style=display:flex><span>                    &lt;/<span style=color:#ff79c6>td</span>&gt;
+</span></span><span style=display:flex><span>                    &lt;<span style=color:#ff79c6>td</span>&gt;
+</span></span><span style=display:flex><span>                        &lt;<span style=color:#ff79c6>ul</span>&gt;
+</span></span><span style=display:flex><span>                            &lt;<span style=color:#ff79c6>li</span>&gt;Freelancer di Internet&lt;/<span style=color:#ff79c6>li</span>&gt;
+</span></span><span style=display:flex><span>                            &lt;<span style=color:#ff79c6>li</span>&gt;Leader Local Linux Community&lt;/<span style=color:#ff79c6>li</span>&gt;
+</span></span><span style=display:flex><span>                            &lt;<span style=color:#ff79c6>li</span>&gt;Leader Local Linux Community&lt;/<span style=color:#ff79c6>li</span>&gt;
+</span></span><span style=display:flex><span>                        &lt;/<span style=color:#ff79c6>ul</span>&gt;
+</span></span><span style=display:flex><span>                    &lt;/<span style=color:#ff79c6>td</span>&gt;
+</span></span><span style=display:flex><span>                &lt;/<span style=color:#ff79c6>tr</span>&gt;
+</span></span><span style=display:flex><span>            &lt;/<span style=color:#ff79c6>tbody</span>&gt;
+</span></span><span style=display:flex><span>        &lt;/<span style=color:#ff79c6>table</span>&gt;
+</span></span><span style=display:flex><span>    &lt;/<span style=color:#ff79c6>div</span>&gt;
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>    &lt;<span style=color:#ff79c6>hr</span>&gt;
+</span></span><span style=display:flex><span>    &lt;<span style=color:#ff79c6>footer</span> <span style=color:#50fa7b>style</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;text-align: center;&#34;</span>&gt;
+</span></span><span style=display:flex><span>        &lt;<span style=color:#ff79c6>p</span>&gt;Copyright &amp;copy; 2020 Ahmad Muhardian.&lt;/<span style=color:#ff79c6>p</span>&gt;
+</span></span><span style=display:flex><span>    &lt;/<span style=color:#ff79c6>footer</span>&gt;
+</span></span><span style=display:flex><span>&lt;/<span style=color:#ff79c6>body</span>&gt;
+</span></span><span style=display:flex><span>&lt;/<span style=color:#ff79c6>html</span>&gt;</span></span></code></pre></div></div></div><p>Jangan lupa untuk mengubah nama <code>Ahmad Muardian</code> dengan nama kamu.</p><p>Jika kita coba membuka file <code>index.html</code>, maka hasilnya akan seperti ini:</p><p><figure class="not-prose mb-4"><img class='lazyload cursor-zoom-in max-w-full h-auto' src="https://www.petanikode.com/img/html-project/home-no-image.webp" data-src="https://www.petanikode.com/img/html-project/home-no-image.webp" alt="Halaman home tidak ada gambar" title x-data={} @click="$dispatch('lightbox-open', {type: 'img', src: '/img/html-project/home-no-image.webp'})" loading=lazy decoding=async></figure></p><p>Gambarnya tidak bisa tampil karena kita belum menambahkan file gambar di dalam
+folder <code>image</code>.</p><p>Silakan tambahkan file gambar dengan nama <code>foto-profile.jpg</code>. Pastikan gambar
+yang ditambahkan memiliki ukuran persegi atau rasio 1:1. Pada proyek ini,
+saya menggunakan gambar dengan ukuran 200x200 piksel.</p>
+            </article>
+                </div>
+            </div>
+            <div class="col-lg-4 order-lg-1">
+                <div class="sidebar-container sticky-top" style="top: 80px; max-height: calc(100vh - 100px); overflow-y: auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">
+                    <!-- DAFTAR ISI TUTORIAL -->
+            <div class="tutorial-list-container" id="daftar-isi">
+                <div class="tutorial-list-title">
+                    <i class="bi bi-book"></i> Daftar isi tutorial
+                </div>
+                
+                <a href="../index.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i> Belajar HTML #01: Pengenalan Dasar HTML untuk Pemula
+                </a>
+                <a href="materi-2.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i> Belajar HTML #02: Mengenal Tag, Elemen, dan Atribut dalam HTML
+                </a>
+                <a href="materi-3.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i> Belajar HTML #03: Membuat Paragraf di HTML
+                </a>
+                <a href="materi-4.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i> Belajar HTML #04: Membuat Heading di HTML
+                </a>
+                <a href="materi-5.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i> Belajar HTML #05: Cara Membuat Komentar
+                </a>
+                <a href="materi-6.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i> Belajar HTML #06: Text Formatting di HTML
+                </a>
+                <a href="materi-7.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i> Belajar HTML #07: Membuat Link pada HTML
+                </a>
+                <a href="materi-8.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i> Belajar HTML #08: Menampilkan Gambar di HTML
+                </a>
+                <a href="materi-9.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i> Belajar HTML #09: Membuat List pada HTML
+                </a>
+                <a href="materi-10.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i> Belajar HTML #10: Membuat Tabel pada HTML
+                </a>
+                <a href="materi-11.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i> Belajar HTML #11: Membuat Form pada HTML
+                </a>
+                <a href="materi-12.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i> Belajar HTML #12: Mengenal Elemen Semantik pada HTML
+                </a>
+                <a href="materi-13.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i> Belajar HTML #13: Menampilkan Video pada HTML
+                </a>
+                <a href="materi-14.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i> Belajar HTML #14: Menambahkan Audio pada HTML
+                </a>
+                <a href="materi-15.html" class="tutorial-item active">
+                    <i class="bi bi-check-circle-fill"></i> Belajar HTML #15: Membuat Project Web Pribadi dengan HTML
+                </a>
+                <a href="materi-16.html" class="tutorial-item inactive">
+                    <i class="bi bi-file-earmark-text"></i> Belajar HTML #16: Cara Hosting HTML di Netlify
+                </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
